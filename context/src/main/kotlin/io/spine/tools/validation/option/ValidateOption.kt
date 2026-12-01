@@ -89,7 +89,7 @@ internal class IfInvalidReaction : Reaction<FieldOptionDiscovered>() {
         event: FieldOptionDiscovered
     ): Just<NoReaction> {
         Compilation.warning(event.file, event.subject.span) {
-            "The `(${IF_INVALID})` option is deprecated and should not longer be used. " +
+            "The `(${IF_INVALID})` option is deprecated and should no longer be used." +
                     " Applying this option has no effect. The `(${VALIDATE})` option no longer" +
                     " accepts custom error messages. It only propagates messages from violations" +
                     " of the validated message itself."
