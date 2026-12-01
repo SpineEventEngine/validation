@@ -26,7 +26,7 @@ The type parameter is the event the `Reaction` listens to. For a field-level opt
 ```kotlin
 @React
 override fun whenever(
-    @External @Where(field = OPTION_NAME, equals = WhenOption.NAME)
+    @Where(field = OPTION_NAME, equals = WhenOption.NAME)
     event: FieldOptionDiscovered
 ): EitherOf2<WhenFieldDiscovered, NoReaction> {
     val field = event.subject
@@ -56,8 +56,6 @@ override fun whenever(
 ### Annotations
 
 - `@React` marks the method as the reaction handler; only one such method is allowed per class.
-- `@External` tells the framework that `FieldOptionDiscovered` originates from the compiler's
-  bounded context, not the current one.
 - `@Where(field = OPTION_NAME, equals = WhenOption.NAME)` narrows the subscription so that
   `whenever` receives only events where the option name equals `"when"`. `OPTION_NAME` is a
   constant from `io.spine.tools.validation` that names the filter field. Without this filter,
