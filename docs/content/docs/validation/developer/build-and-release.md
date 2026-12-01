@@ -47,7 +47,7 @@ through Gradle's `extra` properties:
   end="validationVersion">
 </embed-code>
 ```kotlin
-extra.set("validationVersion", "2.0.0-SNAPSHOT.472")
+extra.set("validationVersion", "2.0.0-SNAPSHOT.473")
 ```
 
 The root build script applies this file under `allprojects { … }` and assigns

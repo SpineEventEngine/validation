@@ -195,7 +195,7 @@ internal class RequiredReaction : Reaction<FieldOptionDiscovered>() {
 
     @React
     override fun whenever(
-        @External @Where(field = OPTION_NAME, equals = REQUIRED)
+        @Where(field = OPTION_NAME, equals = REQUIRED)
         event: FieldOptionDiscovered,
     ): EitherOf2<RequiredFieldDiscovered, NoReaction> {
         val field = event.subject
