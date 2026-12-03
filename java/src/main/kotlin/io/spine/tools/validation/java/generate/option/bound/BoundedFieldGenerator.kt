@@ -251,8 +251,8 @@ private object Docs {
      */
     fun unsignedApi(javaClass: Class<*>): String {
         val jdk = Runtime.version().feature()
-        return "https://docs.oracle.com/en/java/javase/" +
-                "$jdk/docs/api/java.base/java/lang/${javaClass.simpleName}.html"
+        return "https://cr.openjdk.org/~iris/se/" +
+                "$jdk/latestSpec/api/java.base/java/lang/${javaClass.simpleName}.html"
     }
 }
 
