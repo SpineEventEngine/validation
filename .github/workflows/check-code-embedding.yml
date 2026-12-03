@@ -3,6 +3,17 @@ name: Code Embedding
 on:
   pull_request:
 
+env:
+  # Gradle tries each download three times, 1 s and 2 s apart, and then disables
+  # the repository. A `429 Too Many Requests` from Maven Central or the Spine
+  # Artifact Registry lasts longer, so allow five tries, 5, 10, 20, and 40 s apart,
+  # as `publishing.yml` in `config` does (SpineEventEngine/config#848). These
+  # properties cover resolution (GET), not uploads. Nested builds that `RunGradle`
+  # starts, such as the examples, do not get them.
+  RESOLUTION_RETRY: >-
+    -Dorg.gradle.internal.repository.max.tentatives=5
+    -Dorg.gradle.internal.repository.initial.backoff=5000
+
 jobs:
   build-embedded-code:
     name: Build embedded code
@@ -17,7 +28,12 @@ jobs:
           java-version: 17
           distribution: zulu
 
-      - run: ./gradlew :docs:buildAll
+      # Restores the Gradle dependency cache that the builds on `master` save.
+      # Without it, the job downloads every artifact and is the first to fail
+      # when a repository starts answering with `429`.
+      - uses: gradle/actions/setup-gradle@v6
+
+      - run: ./gradlew :docs:buildAll ${{ env.RESOLUTION_RETRY }}
 
   check-embedded-samples:
     name: Match embedded and original code
@@ -32,5 +48,8 @@ jobs:
           java-version: 17
           distribution: zulu
 
+      # See the same step in `build-embedded-code`.
+      - uses: gradle/actions/setup-gradle@v6
+
       - name: Check Embedding
-        run: ./gradlew :docs:checkSamples
+        run: ./gradlew :docs:checkSamples ${{ env.RESOLUTION_RETRY }}
