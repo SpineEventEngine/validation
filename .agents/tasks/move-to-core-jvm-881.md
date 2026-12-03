@@ -39,8 +39,9 @@ bumped version.
 - [x] Full `./gradlew build dokkaGenerate`; fix what breaks (nothing broke)
 - [x] Regenerate `docs/dependencies` (from the full build)
 - [x] Re-embed the version in the docs (against the pinned submodules)
-- [ ] Move `spine-examples/hello-validation` to Validation `.474` and CoreJvm
-  Compiler `.121`, then the `docs/_examples` pin (after `.474` is published)
+- [x] Move `spine-examples/hello-validation` to Validation `.474` and CoreJvm
+  Compiler `.121`, then the `docs/_examples` pin (verified against `.474` from
+  Maven Local; it publishes on merge)
 
 ## Log
 
@@ -49,3 +50,6 @@ bumped version.
 - 2026-12-03 — Compiler `.088` published. Full build green: 987 tests,
   `:tests:time` 12/12. Codegen runs `compiler-cli-all:.088`. Runtime and
   bundle both `.472` in `pom.xml`. Docs re-embedded; `checkSamples` passes.
+- 2026-12-03 — Examples moved in
+  https://github.com/spine-examples/hello-validation/pull/3 (`c73fa4e`);
+  `docs/_examples` pinned there. `:docs:buildAll` and `checkSamples` pass.
