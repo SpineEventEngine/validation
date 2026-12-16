@@ -128,8 +128,10 @@ private class GenerateValidate(
      * Note that not all instances of [com.google.protobuf.Any] can be unpacked:
      *
      * 1) The default instance encloses no message. It is always considered valid.
-     * 2) An instance with a message of an unknown type cannot be unpacked. The generated code
-     *   throws [io.spine.type.UnknownTypeException] for such an instance.
+     * 2) For an instance with a message of an unknown type, the generated code throws
+     *    [io.spine.type.UnknownTypeException].
+     * 3) For an instance with a malformed type URL, the generated code throws
+     *    [IllegalArgumentException].
      *
      * The default instances of [com.google.protobuf.Message] are considered valid
      * for singular fields even if the checked message has one or more required fields.
