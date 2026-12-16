@@ -151,7 +151,7 @@ public static <M extends Message> M check(M message) throws ValidationException 
   but no compiled options.
 
 If the input is a packed `google.protobuf.Any`, `Validate` unpacks it before dispatching,
-falling back to a stderr warning when the type URL is not in `KnownTypes`.
+falling back to a stderr warning when the type name is not in `KnownTypes`.
 
 The Kotlin extension `M.checkValid()` in [`MessageExtensions.kt`][message-extensions]
 delegates to `Validate.check`. The same file also provides `M.copy { … }`, a helper that
@@ -372,8 +372,8 @@ A few invariants are worth keeping in mind when working on `:jvm-runtime`:
   `ConcurrentHashMap` lookup keyed by qualified class name. The reflection in
   `messageClass()` runs once at registration time, not per validation.
 - **Stable wire shape.** `ValidationError`, `ConstraintViolation`, and `TemplateString`
-  are public Protobuf types with type URLs at `type.spine.io`. They cross process
-  boundaries; field numbers are not free to reshuffle.
+  are public Protobuf types identified by their full names. They cross process
+  boundaries; neither the names nor the field numbers are free to change.
 - **No dependency on logging.** `Validate` deliberately uses `System.err` for the rare
   warning path so that `:jvm-runtime` does not pull Spine Logging into a consumer's
   classpath.

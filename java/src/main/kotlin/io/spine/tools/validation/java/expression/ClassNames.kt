@@ -41,7 +41,6 @@ import io.spine.protobuf.AnyPacker
 import io.spine.tools.compiler.jvm.ClassName
 import io.spine.type.KnownTypes
 import io.spine.type.TypeName
-import io.spine.type.TypeUrl
 import io.spine.validation.ConstraintViolation
 import io.spine.string.TemplateString
 import io.spine.validation.ValidatableMessage
@@ -148,11 +147,6 @@ public val AnyClass: ClassName = ClassName(Any::class)
  * The [ClassName] of [KnownTypes].
  */
 public val KnownTypesClass: ClassName = ClassName(KnownTypes::class)
-
-/**
- * The [ClassName] of [TypeUrl].
- */
-public val TypeUrlClass: ClassName = ClassName(TypeUrl::class)
 
 /**
  * The [ClassName] of [TypeName] from `java-base`.

@@ -33,7 +33,7 @@ import io.spine.tools.validation.java.expression.AnyPackerClass
 import io.spine.tools.validation.java.expression.EmptyFieldCheck
 import io.spine.tools.validation.java.expression.KnownTypesClass
 import io.spine.tools.validation.java.expression.MessageClass
-import io.spine.tools.validation.java.expression.TypeUrlClass
+import io.spine.tools.validation.java.expression.TypeNameClass
 import io.spine.tools.validation.java.expression.ValidatableMessageClass
 import io.spine.tools.validation.java.expression.ValidationErrorClass
 import io.spine.tools.validation.java.expression.orElse
@@ -127,10 +127,11 @@ private class GenerateValidate(
      *
      * Note that not all instances of [com.google.protobuf.Any] can be unpacked:
      *
-     * 1) Unpacking of the default instance is impossible.
-     * 2) Unpacking of instances with unknown type URLs is also impossible.
-     *
-     * Such instances are always considered valid.
+     * 1) The default instance encloses no message. It is always considered valid.
+     * 2) For an instance with a message of an unknown type, the generated code throws
+     *    [io.spine.type.UnknownTypeException].
+     * 3) For an instance with a malformed type URL, the generated code throws
+     *    [IllegalArgumentException].
      *
      * The default instances of [com.google.protobuf.Message] are considered valid
      * for singular fields even if the checked message has one or more required fields.
@@ -170,7 +171,7 @@ private class GenerateValidate(
         @Language("java")
         val isValidatable =
             if (isAny)
-                " $KnownTypesClass.instance().contains($TypeUrlClass.ofEnclosed($message)) &&" +
+                " $KnownTypesClass.instance().contains($TypeNameClass.ofEnclosed($message)) &&" +
                         " unpacked instanceof $ValidatableMessageClass validatable"
             else
                 " (($MessageClass) $message) instanceof $ValidatableMessageClass validatable"

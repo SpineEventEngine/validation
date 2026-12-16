@@ -31,7 +31,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.protobuf.Any;
 import com.google.protobuf.Message;
 import io.spine.type.KnownTypes;
-import io.spine.type.TypeUrl;
+import io.spine.type.TypeName;
 
 import java.util.List;
 
@@ -72,8 +72,12 @@ public final class Validate {
      * Validates the given message according to its definition and configured validators.
      *
      * <p>If the message is {@link Any}, it is unpacked before validation.
+     * If the type of the packed message is unknown, the method prints a warning with the name
+     * of the type, and validates the {@code Any} itself.
      *
      * @return violations of the validation rules or an empty list if the message is valid
+     * @throws IllegalArgumentException
+     *         if the message is {@link Any} with an empty or malformed type URL
      * @see ValidatableMessage
      * @see MessageValidator
      */
@@ -82,12 +86,13 @@ public final class Validate {
         checkNotNull(message);
         var msg = message;
         if (message instanceof Any packed) {
-            if (KnownTypes.instance().contains(TypeUrl.ofEnclosed(packed))) {
+            var typeName = TypeName.ofEnclosed(packed);
+            if (KnownTypes.instance().contains(typeName)) {
                 msg = unpack(packed);
             } else {
                 System.err.printf(
                     "Could not validate packed message of an unknown type `%s`.%n",
-                    packed.getTypeUrl());
+                    typeName);
             }
         }
         if (msg instanceof ValidatableMessage validatable) {
