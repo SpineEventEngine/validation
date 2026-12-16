@@ -34,7 +34,9 @@ import com.google.protobuf.Message
 import com.google.protobuf.Parser
 import com.google.protobuf.Timestamp
 import com.google.protobuf.UnknownFieldSet
+import com.google.protobuf.any
 import com.google.protobuf.timestamp
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
@@ -47,6 +49,10 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
+import org.junitpioneer.jupiter.StdErr
+import org.junitpioneer.jupiter.StdIo
 import com.google.protobuf.Any as ProtoAny
 
 @DisplayName("`Validate` should")
@@ -92,13 +98,42 @@ internal class ValidateSpec {
         violations.single().fieldPath.fieldNameList shouldBe listOf("nanos")
     }
 
-    @Test
-    fun `skip unpacking unknown 'Any' messages`() {
-        val packed = ProtoAny.newBuilder()
-            .setTypeUrl("type.example/unknown.Message")
-            .build()
+    @ParameterizedTest(name = "with the prefix `{0}`")
+    @ValueSource(strings = ["type.spine.io", "type.googleapis.com", "p"])
+    fun `unpack a known message whatever the prefix of its type URL is`(prefix: String) {
+        ValidatorRegistry.add(Timestamp::class, TimestampValidator())
+        val packed = ProtoAny.pack(timestamp { nanos = -1 }, prefix)
+
+        val violations = Validate.violationsOf(packed)
+
+        violations shouldHaveSize 1
+        violations.single().fieldPath.fieldNameList shouldBe listOf("nanos")
+    }
+
+    @StdIo
+    @ParameterizedTest(name = "with the prefix `{0}`")
+    @ValueSource(strings = ["type.spine.io", "type.googleapis.com", "p"])
+    fun `skip an unknown message and warn using only its type name`(
+        prefix: String,
+        stdErr: StdErr
+    ) {
+        val packed = any { typeUrl = "$prefix/unknown.Message" }
 
         Validate.violationsOf(packed).shouldBeEmpty()
+
+        stdErr.capturedLines().toList() shouldBe listOf(
+            "Could not validate packed message of an unknown type `unknown.Message`."
+        )
+    }
+
+    @ParameterizedTest(name = "`{0}`")
+    @ValueSource(strings = ["", "unknown.Message", "p/", "p/ "])
+    fun `reject a packed message with a malformed type URL`(malformed: String) {
+        val packed = any { typeUrl = malformed }
+
+        shouldThrow<IllegalArgumentException> {
+            Validate.violationsOf(packed)
+        }
     }
 
     @Test

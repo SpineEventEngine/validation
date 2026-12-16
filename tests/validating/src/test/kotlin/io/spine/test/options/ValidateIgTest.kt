@@ -17,6 +17,8 @@ package io.spine.test.options
 import com.google.protobuf.Any
 import com.google.protobuf.any
 import com.google.protobuf.util.Timestamps
+import io.kotest.assertions.throwables.shouldNotThrowAny
+import io.kotest.assertions.throwables.shouldThrow
 import io.spine.protobuf.AnyPacker
 import io.spine.test.tools.validate.PersonName
 import io.spine.test.tools.validate.inDepthValidatedMaps
@@ -30,6 +32,8 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 @DisplayName("`(validate)` constraint should be compiled so that")
 internal class ValidateIgTest {
@@ -403,6 +407,50 @@ internal class ValidateIgTest {
                             "k3" to unknownAny,
                         )
                     )
+                }
+            }
+        }
+    }
+
+    @Nested internal inner class
+    `on an 'Any' field with a type URL` {
+
+        @ParameterizedTest(name = "with the prefix `{0}`")
+        @ValueSource(strings = ["type.spine.io", "type.googleapis.com", "p"])
+        fun `accept a valid enclosed message`(prefix: String) {
+            shouldNotThrowAny {
+                inDepthValidatedMessage {
+                    any = Any.pack(validName, prefix)
+                }
+            }
+        }
+
+        @ParameterizedTest(name = "with the prefix `{0}`")
+        @ValueSource(strings = ["type.spine.io", "type.googleapis.com", "p"])
+        fun `reject an invalid enclosed message`(prefix: String) {
+            shouldThrow<ValidationException> {
+                inDepthValidatedMessage {
+                    any = Any.pack(invalidName, prefix)
+                }
+            }
+        }
+
+        @ParameterizedTest(name = "with the prefix `{0}`")
+        @ValueSource(strings = ["type.spine.io", "type.googleapis.com", "p"])
+        fun `reject an enclosed message of an unknown type`(prefix: String) {
+            shouldThrow<UnknownTypeException> {
+                inDepthValidatedMessage {
+                    any = any { typeUrl = "$prefix/unknown.Message" }
+                }
+            }
+        }
+
+        @ParameterizedTest(name = "`{0}`")
+        @ValueSource(strings = ["unknown.Message", "p/", "p/ "])
+        fun `reject a malformed type URL`(malformed: String) {
+            shouldThrow<IllegalArgumentException> {
+                inDepthValidatedMessage {
+                    any = any { typeUrl = malformed }
                 }
             }
         }
