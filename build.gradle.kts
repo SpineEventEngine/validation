@@ -39,6 +39,12 @@ buildscript {
                 io.spine.dependency.lib.Caffeine.lib,
                 io.spine.dependency.lib.JetBrainsAnnotations.lib,
                 io.spine.dependency.local.Logging.grpcContext,
+                // The dogfooding ToolBase plugins request an older snapshot of Base,
+                // which Gradle ranks above a milestone or a release candidate of the
+                // same release. Without the force, it would replace the Base that the
+                // other plugins on this classpath need.
+                io.spine.dependency.local.Base.lib,
+                io.spine.dependency.local.Base.annotations,
             )
         }
     }

@@ -63,6 +63,12 @@ allprojects {
                     ToolBase.psiJava,
 
                     Logging.lib,
+
+                    // Older published artifacts, such as Time, request a snapshot of
+                    // Base, which Gradle ranks above a milestone or a release candidate
+                    // of the same release.
+                    Base.lib,
+                    Base.annotations,
                 )
             }
         }

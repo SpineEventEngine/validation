@@ -172,6 +172,10 @@ fun Module.forceConfigurations() {
                     Time.javaExtensions,
                     Logging.lib,
                     Validation.runtime,
+                    // The CoreJvm Compiler plugin puts the CoreJvm it was built with
+                    // on the KSP processor classpath, while its Compiler API requests
+                    // an older one.
+                    CoreJvm.server,
                 )
             }
 
