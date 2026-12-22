@@ -238,10 +238,10 @@ The [build script][gradle-plugin-build] of `:gradle-plugin` also applies
 `com.gradle.plugin-publish`, so `publish` uploads the plugin to the
 [Gradle Plugin Portal][plugin-portal] as well. The Portal does not accept
 snapshots, so the upload is skipped for a `SNAPSHOT` version and happens only for
-milestones and releases. The dependencies of the plugin, such as
+milestones and releases. The Spine dependencies of the plugin, such as
 `validation-java-settings` and the Spine Compiler artifacts, are published only to
-Spine's repositories, so consumers add them to `pluginManagement` for any version,
-as shown in
+Spine's repositories, so consumers add these repositories to `pluginManagement` for
+any version, as shown in
 “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
 
 Publication is automated by the [`publish.yml`][publish-workflow] GitHub Actions
