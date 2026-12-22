@@ -10,7 +10,7 @@ See [README.md](README.md) for the format and routing rules.
 ## Project (durable context & rationale)
 
 - [codegen-coverage-blind-spot](project/codegen-coverage-blind-spot.md) — Why the `java`/`context` codegen modules report ~0% coverage — they run out-of-process in the forked Spine Compiler JVM, which JaCoCo/Kover do not instrument.
-- [plugin-portal-first-upload](project/plugin-portal-first-upload.md) — `io.spine.validation` reaches the Gradle Plugin Portal only from a non-snapshot version; check `config`'s Portal validation step is in place before the first one.
+- [plugin-portal-first-upload](project/plugin-portal-first-upload.md) — `io.spine.validation` reaches the Gradle Plugin Portal only from a non-snapshot version; check `config`'s Portal validation step is in place before the first one after `2.0.0-M1`.
 
 ## Reference (external systems)
 
