@@ -53,6 +53,21 @@ tasks.publish {
     dependsOn(tasks.shadowJar)
 }
 
+/**
+ * Disables the `jar` task, leaving the archive file to `tasks.shadowJar` alone.
+ *
+ * `tasks.shadowJar` below sets the empty `archiveClassifier`, so it writes the very file
+ * the `jar` task would write. A module applying this plugin has no sources of its own,
+ * so its plain JAR holds nothing but the manifest. With both tasks enabled, nothing orders
+ * them, and the one that runs last wins. Uploads to a Maven repository wait for
+ * the publication checksums, which wait for `shadowJar` but not for `jar`, so `jar`
+ * could run last and replace the fat JAR with the empty one. That is how
+ * `validation-java-bundle:2.0.0-M1` was published with the manifest only.
+ */
+tasks.jar {
+    enabled = false
+}
+
 tasks.shadowJar {
     exclude(
         "META-INF/gradle-plugins/io.spine.tools.compiler.properties",
@@ -113,24 +128,4 @@ tasks.shadowJar {
     isZip64 = true  /* The archive has way too many items. So using the Zip64 mode. */
     archiveClassifier.set("")    /** To prevent Gradle setting something like `osx-x86_64`. */
     setup()
-}
-
-/**
- * Makes the receiver task depend on the `jar` task.
- */
-fun Task.dependsOnJar() {
-    dependsOn(tasks.jar)
-    logger.debug("Task `${this.name}` now depends on `${tasks.jar.name}`.")
-}
-
-/**
- * Declare dependencies explicitly to address Gradle warnings.
- */
-
-tasks.withType<PublishToMavenLocal> {
-    this.dependsOnJar()
-}
-
-tasks.withType<PublishToMavenRepository> {
-    this.dependsOnJar()
 }
