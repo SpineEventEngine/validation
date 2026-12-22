@@ -1,6 +1,3 @@
-import io.spine.dependency.lib.AutoServiceKsp
-import io.spine.gradle.report.license.LicenseReporter
-
 /*
  * Copyright 2026 CodeMatters, Lda.
  *
@@ -14,6 +11,9 @@ import io.spine.gradle.report.license.LicenseReporter
  * either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
+
+import io.spine.dependency.lib.AutoServiceKsp
+import io.spine.gradle.report.license.LicenseReporter
 
 buildscript {
     forceCodegenPlugins()
