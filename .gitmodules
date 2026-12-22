@@ -12,4 +12,3 @@
 	url = https://github.com/SpineEventEngine/agents.git
 	branch = master
 	update = merge
-	ignore = all
