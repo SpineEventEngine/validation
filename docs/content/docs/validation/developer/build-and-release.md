@@ -228,8 +228,14 @@ block above. The library artifacts and the Gradle plugin go to:
 `java-gradle-plugin` publishes the Gradle plugin together with its plugin
 marker artifact, `io.spine.validation:io.spine.validation.gradle.plugin`.
 Gradle looks up this marker when a consumer writes `id("io.spine.validation")`
-in their `plugins { … }` block. The plugin is not published to the Gradle Plugin
-Portal, so consumers add Spine's repositories to `pluginManagement`, as shown in
+in their `plugins { … }` block.
+
+The [build script][gradle-plugin-build] of `:gradle-plugin` also applies
+`com.gradle.plugin-publish`, so `publish` uploads the plugin to the
+[Gradle Plugin Portal][plugin-portal] as well. The Portal does not accept
+snapshots, so the upload is skipped for a `SNAPSHOT` version and happens only for
+milestones and releases. A snapshot of the plugin is only in Spine's repositories,
+so its consumers add them to `pluginManagement`, as shown in
 “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
 
 Publication is automated by the [`publish.yml`][publish-workflow] GitHub Actions
@@ -304,5 +310,6 @@ release across every downstream tool that resolves it by name.
 [publish-workflow]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/publish.yml
 [shadow]: https://gradleup.com/shadow/
 [github-packages-validation]: https://github.com/SpineEventEngine/validation/packages
+[plugin-portal]: https://plugins.gradle.org/
 [core-jvm-compiler]: https://github.com/SpineEventEngine/core-jvm-compiler
 [running-builds]: https://github.com/SpineEventEngine/agents/blob/master/guidelines/running-builds.md
