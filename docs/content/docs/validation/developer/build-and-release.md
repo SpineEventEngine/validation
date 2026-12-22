@@ -200,6 +200,7 @@ flowchart LR
     runtime["<b><code>:jvm-runtime</code></b><br/>runtime library"]
     plugin["<b><code>:gradle-plugin</code></b><br/><code>io.spine.validation</code>"]
     maven["Maven repositories<br/>(GitHub, GCAR)"]
+    portal["Gradle Plugin Portal<br/>(milestones and releases)"]
     consumer["Consumer project"]
 
     ctx --> java
@@ -207,14 +208,17 @@ flowchart LR
     bundle --> maven
     runtime --> maven
     plugin --> maven
+    plugin --> portal
     plugin -. records coords of .-> bundle
     plugin -. records coords of .-> runtime
     maven --> consumer
+    portal --> consumer
 ```
 
 For consumers, the important release contract is this: they apply the plugin
-from Spine's Maven repositories, and that plugin version selects the recorded
-bundle and runtime coordinates resolved from the same repositories.
+from Spine's Maven repositories or, for a milestone or a release, from the Gradle
+Plugin Portal. That plugin version selects the recorded bundle and runtime
+coordinates, which are resolved from Spine's repositories.
 
 ## Publication destinations
 
@@ -234,8 +238,10 @@ The [build script][gradle-plugin-build] of `:gradle-plugin` also applies
 `com.gradle.plugin-publish`, so `publish` uploads the plugin to the
 [Gradle Plugin Portal][plugin-portal] as well. The Portal does not accept
 snapshots, so the upload is skipped for a `SNAPSHOT` version and happens only for
-milestones and releases. A snapshot of the plugin is only in Spine's repositories,
-so its consumers add them to `pluginManagement`, as shown in
+milestones and releases. The dependencies of the plugin, such as
+`validation-java-settings` and the Spine Compiler artifacts, are published only to
+Spine's repositories, so consumers add them to `pluginManagement` for any version,
+as shown in
 “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
 
 Publication is automated by the [`publish.yml`][publish-workflow] GitHub Actions
