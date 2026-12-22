@@ -54,15 +54,12 @@ tasks.publish {
 }
 
 /**
- * Disables the `jar` task, leaving the archive file to `tasks.shadowJar` alone.
+ * Disables the `jar` task, leaving the archive file to `shadowJar` alone.
  *
- * `tasks.shadowJar` below sets the empty `archiveClassifier`, so it writes the very file
- * the `jar` task would write. A module applying this plugin has no sources of its own,
- * so its plain JAR holds nothing but the manifest. With both tasks enabled, nothing orders
- * them, and the one that runs last wins. Uploads to a Maven repository wait for
- * the publication checksums, which wait for `shadowJar` but not for `jar`, so `jar`
- * could run last and replace the fat JAR with the empty one. That is how
- * `validation-java-bundle:2.0.0-M1` was published with the manifest only.
+ * `shadowJar` below sets an empty `archiveClassifier`, so it writes the very file
+ * the `jar` task would write. The fat JAR already holds everything the plain JAR would.
+ * With both tasks enabled, nothing orders them, and the one that runs last wins,
+ * so `jar` could replace the fat JAR with the plain one.
  */
 tasks.jar {
     enabled = false
