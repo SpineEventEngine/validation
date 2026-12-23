@@ -25,8 +25,11 @@
  */
 
 import io.spine.dependency.local.Validation
+import io.spine.gradle.SpineTaskGroup
+import io.spine.gradle.publish.PublicationChecksums
 import io.spine.gradle.publish.SpinePublishing
 import io.spine.gradle.publish.setup
+import java.util.zip.ZipFile
 
 plugins {
     java
@@ -125,4 +128,39 @@ tasks.shadowJar {
     isZip64 = true  /* The archive has way too many items. So using the Zip64 mode. */
     archiveClassifier.set("")    /** To prevent Gradle setting something like `osx-x86_64`. */
     setup()
+}
+
+/**
+ * Fails the build when the fat JAR holds no classes.
+ *
+ * The check reads the archive after each task that may write it: `shadowJar`, and `jar`
+ * should it be enabled again. The collector of the publication checksums depends on
+ * the check, and every upload of the version waits for the checksums, so a broken
+ * archive stops the upload of the whole version rather than of this module alone.
+ */
+val checkFatJar by tasks.registering {
+    group = SpineTaskGroup.name
+    description = "Checks that the fat JAR of the `${project.name}` project holds classes."
+    val archive = tasks.shadowJar.flatMap { it.archiveFile }
+    inputs.file(archive)
+    mustRunAfter(tasks.jar)
+    doLast {
+        val file = archive.get().asFile
+        val holdsClasses = ZipFile(file).use { zip ->
+            zip.entries().asSequence().any { it.name.endsWith(".class") }
+        }
+        check(holdsClasses) { "The fat JAR `$file` holds no classes." }
+    }
+}
+
+tasks.check {
+    dependsOn(checkFatJar)
+}
+
+tasks.withType<PublishToMavenLocal>().configureEach {
+    dependsOn(checkFatJar)
+}
+
+tasks.named { it == PublicationChecksums.collectorTaskName }.configureEach {
+    dependsOn(checkFatJar)
 }
