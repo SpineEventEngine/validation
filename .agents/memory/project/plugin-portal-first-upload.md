@@ -1,6 +1,6 @@
 ---
 name: plugin-portal-first-upload
-description: The `io.spine.validation` plugin reaches the Gradle Plugin Portal only from a non-snapshot version, so the first one after `2.0.0-M1` is the first time the Portal sees its declaration — check `config`'s Portal validation step is in place before that publish.
+description: The `io.spine.validation` plugin reaches the Gradle Plugin Portal only from a non-snapshot version, so the first one after `2.0.0-M1` is the first time the Portal sees its declaration — check that `config`'s Portal validation step and the `spine-event-engine` account's CI credentials are in place before that publish.
 metadata:
   type: project
   since: 2026-12-22
@@ -21,6 +21,19 @@ of `pluginMaven` in the validation request, skipping the SBOM (`spdx.json`), and
 `publishPlugins` depends on the `html-docs` JAR so it is built. It is not confirmed that
 the Portal checks the classifiers at validation.
 
+The Portal account is [`spine-event-engine`][portal-account]. It owns the published
+`io.spine.*` plugins, such as `io.spine.compiler` and `io.spine.root`, so it already
+publishes under the `io.spine` namespace. Still, the Portal reviews a newly published plugin
+by hand, usually only its first version, so expect `io.spine.validation` to wait for
+acceptance after its first upload; `publishPlugins` reports that, and the Portal emails the
+account. CI gets the Portal keys from `.github/keys/gradle-plugin-portal.secret.properties.gpg`,
+the same bytes as in core-jvm-compiler and in tool-base, which publishes `io.spine.root`
+with them. `publishing.yml` decrypts that file and appends the result to `gradle.properties`,
+where `publishPlugins` reads `gradle.publish.key` and `gradle.publish.secret`. The decryption
+key is the organization secret `GRADLE_PORTAL_CREDENTIALS_KEY`, which `publish.yml` passes on
+through `secrets: inherit`. The pinned `config` commit `3efbd9fc` already decrypts and
+appends the file. This repository has no Portal secret of its own.
+
 **Why:** A Portal rejection after the Maven uploads leaves an immutable, unattested version.
 Locally, `--validate-only` stops at "Missing publishing keys": only CI has them.
 
@@ -30,4 +43,9 @@ Plugin Portal" step of `publishing.yml`, and that `publish.yml` pins a `config` 
 has them. If the Portal rejects the `html-docs` JAR in that step, nothing is uploaded yet:
 drop that artifact from `pluginMaven` in `gradle-plugin/build.gradle.kts`. If it rejects
 the JAR only on upload, the Maven repositories may already have the version: drop the
-artifact and publish the next version.
+artifact and publish the next version. Also, before merging that version, check the
+credentials: `gh api repos/SpineEventEngine/validation/actions/organization-secrets` must
+list `GRADLE_PORTAL_CREDENTIALS_KEY` (the command shows names only), and the `.gpg` file
+must still match the one in tool-base.
+
+[portal-account]: https://plugins.gradle.org/u/spine-event-engine
