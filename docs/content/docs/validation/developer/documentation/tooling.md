@@ -42,7 +42,7 @@ It is consumed as a Hugo module. Two files wire it in:
 
   ```text
   require (
-      github.com/SpineEventEngine/site-commons v0.0.0-20260507130158-84db050dfe11 // indirect
+      github.com/SpineEventEngine/site-commons v0.0.0-20261223181145-d489ffc91bf2 // indirect
       github.com/gohugoio/hugo-mod-bootstrap-scss/v5 v5.20300.20800 // indirect
   )
   ```
@@ -63,9 +63,13 @@ in the `site-commons` README. From `docs/_preview/`, run:
 
 ```bash
 hugo mod get -u github.com/SpineEventEngine/site-commons
+hugo mod npm pack
+npm install
 ```
 
-Then commit and push the resulting changes to `go.mod` and `go.sum`. The
+The last two commands bring the [Node packages](#hugo-and-the-node-toolchain)
+declared by the theme. Then commit and push the resulting changes to `go.mod`,
+`go.sum`, `package.json`, `package-lock.json`, and `packages/hugoautogen`. The
 companion "Updating `site-commons`" recipe in
 "[Procedures](procedures.md)" wraps this command with the surrounding
 verification steps (preview, sanity check).
@@ -105,21 +109,16 @@ The step-by-step recipe is "Updating `embed-code-go`" in
 ## Hugo and the Node toolchain
 
 The `:docs:installDependencies` task runs `npm install` inside `_preview/`
-to install the Node packages that Hugo's asset pipeline consumes. The
-relevant declarations are in `docs/_preview/package.json`:
+to install the Node packages that Hugo's asset pipeline consumes. They power
+the PostCSS processing chain that Hugo invokes for CSS assets: adding vendor
+prefixes and discarding comments.
 
-```json
-"devDependencies": {
-  "@fullhuman/postcss-purgecss": "^7.0.2",
-  "autoprefixer": "^10.4.22",
-  "postcss": "^8.5.23",
-  "postcss-cli": "^11.0.1",
-  "postcss-discard-comments": "^7.0.5"
-}
-```
-
-These power the PostCSS processing chain that Hugo invokes for CSS assets
-(autoprefixing, purging unused rules from the Bootstrap-based theme).
+The packages are declared by `site-commons` in its
+[`package.hugo.json`][package-hugo-json]. The `hugo mod npm pack` command copies
+the declarations to `docs/_preview/packages/hugoautogen/package.json`, which
+`docs/_preview/package.json` includes as an npm workspace. Do not edit
+the generated files, and do not list the same packages in
+`docs/_preview/package.json`: its own entries take precedence over the theme's.
 `package-lock.json` is committed and is the authoritative pin.
 
 Hugo itself is *not* installed by the build — the `_script/hugo-serve` and
@@ -137,6 +136,7 @@ expects.
 
 [site-commons]: https://github.com/SpineEventEngine/site-commons
 [theme-updates]: https://github.com/SpineEventEngine/site-commons#theme-updates
+[package-hugo-json]: https://github.com/SpineEventEngine/site-commons/blob/master/package.hugo.json
 [sidenav-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/data/docs/validation/2-0-0-snapshot/sidenav.yml
 [embed-code-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/_settings/embed-code.yml
 [embed-code-go]: https://github.com/SpineEventEngine/embed-code-go

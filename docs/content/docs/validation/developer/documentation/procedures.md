@@ -210,11 +210,14 @@ This is the procedure documented under "[Theme updates][theme-updates]"
 in the `site-commons` README, wrapped with the verification steps used
 in this repository.
 
-1. From `docs/_preview/`, pull the latest theme version:
+1. From `docs/_preview/`, pull the latest theme version and the Node packages
+   it declares:
 
    ```bash
    cd docs/_preview
    hugo mod get -u github.com/SpineEventEngine/site-commons
+   hugo mod npm pack
+   npm install
    cd -
    ```
 
@@ -225,11 +228,12 @@ in this repository.
    ./gradlew :docs:runSite
    ```
 
-3. Commit and push the resulting changes to
-   `docs/_preview/go.mod` and `docs/_preview/go.sum`:
+3. Commit and push the resulting changes to the Go module and npm files:
 
    ```bash
-   git add docs/_preview/go.mod docs/_preview/go.sum
+   git add docs/_preview/go.mod docs/_preview/go.sum \
+       docs/_preview/package.json docs/_preview/package-lock.json \
+       docs/_preview/packages
    git commit -m "Update site-commons"
    ```
 
