@@ -38,10 +38,10 @@ These tasks drive Hugo via the scripts in `docs/_script/`.
 ### `installDependencies`
 
 Runs `_script/install-dependencies`, which executes `npm install` inside
-`_preview/`. The script installs the Node devDependencies declared in
-`_preview/package.json` (`postcss`, `autoprefixer`,
-`@fullhuman/postcss-purgecss`, and so on). All Hugo-related tasks depend on
-this task, so it is rarely invoked manually.
+`_preview/`. The script installs the Node packages that the `site-commons` theme
+declares (`postcss`, `autoprefixer`, and so on); see
+"[Hugo and the Node toolchain](tooling.md#hugo-and-the-node-toolchain)".
+All Hugo-related tasks depend on this task, so it is rarely invoked manually.
 
 ### `runSite`
 
