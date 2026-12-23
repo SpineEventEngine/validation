@@ -25,8 +25,11 @@
  */
 
 import io.spine.dependency.local.Validation
+import io.spine.gradle.SpineTaskGroup
+import io.spine.gradle.publish.PublicationChecksums
 import io.spine.gradle.publish.SpinePublishing
 import io.spine.gradle.publish.setup
+import java.util.zip.ZipFile
 
 plugins {
     java
@@ -51,6 +54,18 @@ publishing {
 
 tasks.publish {
     dependsOn(tasks.shadowJar)
+}
+
+/**
+ * Disables the `jar` task, leaving the archive file to `shadowJar` alone.
+ *
+ * `shadowJar` below sets an empty `archiveClassifier`, so it writes the very file
+ * the `jar` task would write. The fat JAR already holds everything the plain JAR would.
+ * With both tasks enabled, nothing orders them, and the one that runs last wins,
+ * so `jar` could replace the fat JAR with the plain one.
+ */
+tasks.jar {
+    enabled = false
 }
 
 tasks.shadowJar {
@@ -116,21 +131,40 @@ tasks.shadowJar {
 }
 
 /**
- * Makes the receiver task depend on the `jar` task.
+ * Fails the build when the fat JAR holds no classes.
+ *
+ * The check reads the archive after each task that may write it:
+ * `shadowJar`, and `jar` if it is enabled.
  */
-fun Task.dependsOnJar() {
-    dependsOn(tasks.jar)
-    logger.debug("Task `${this.name}` now depends on `${tasks.jar.name}`.")
+val checkFatJar by tasks.registering {
+    group = SpineTaskGroup.name
+    description = "Checks that the fat JAR of the `${project.name}` project holds classes"
+    val archive = tasks.shadowJar.flatMap { it.archiveFile }
+    inputs.file(archive)
+    mustRunAfter(tasks.jar)
+    doLast {
+        val file = archive.get().asFile
+        val holdsClasses = ZipFile(file).use { zip ->
+            zip.entries().asSequence().any { it.name.endsWith(".class") }
+        }
+        check(holdsClasses) { "The fat JAR `$file` holds no classes." }
+    }
+}
+
+tasks.check {
+    dependsOn(checkFatJar)
+}
+
+tasks.withType<PublishToMavenLocal>().configureEach {
+    dependsOn(checkFatJar)
 }
 
 /**
- * Declare dependencies explicitly to address Gradle warnings.
+ * Makes the collector of the publication checksums wait for the check.
+ *
+ * Uploads to a Maven repository wait for the checksums, so a broken archive
+ * stops the upload of the whole version rather than of this module alone.
  */
-
-tasks.withType<PublishToMavenLocal> {
-    this.dependsOnJar()
-}
-
-tasks.withType<PublishToMavenRepository> {
-    this.dependsOnJar()
+tasks.named { it == PublicationChecksums.collectorTaskName }.configureEach {
+    dependsOn(checkFatJar)
 }
