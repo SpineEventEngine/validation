@@ -133,14 +133,12 @@ tasks.shadowJar {
 /**
  * Fails the build when the fat JAR holds no classes.
  *
- * The check reads the archive after each task that may write it: `shadowJar`, and `jar`
- * should it be enabled again. The collector of the publication checksums depends on
- * the check, and every upload of the version waits for the checksums, so a broken
- * archive stops the upload of the whole version rather than of this module alone.
+ * The check reads the archive after each task that may write it:
+ * `shadowJar`, and `jar` if it is enabled.
  */
 val checkFatJar by tasks.registering {
     group = SpineTaskGroup.name
-    description = "Checks that the fat JAR of the `${project.name}` project holds classes."
+    description = "Checks that the fat JAR of the `${project.name}` project holds classes"
     val archive = tasks.shadowJar.flatMap { it.archiveFile }
     inputs.file(archive)
     mustRunAfter(tasks.jar)
@@ -161,6 +159,12 @@ tasks.withType<PublishToMavenLocal>().configureEach {
     dependsOn(checkFatJar)
 }
 
+/**
+ * Makes the collector of the publication checksums wait for the check.
+ *
+ * Uploads to a Maven repository wait for the checksums, so a broken archive
+ * stops the upload of the whole version rather than of this module alone.
+ */
 tasks.named { it == PublicationChecksums.collectorTaskName }.configureEach {
     dependsOn(checkFatJar)
 }
