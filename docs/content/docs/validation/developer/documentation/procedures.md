@@ -130,7 +130,8 @@ commit.
    ```
 
 5. Commit the updated submodule pointer and any snippets changed by the
-   embedding step:
+   embedding step. The `:docs:embedCode` task also moves `_examples/` and
+   `_runtime/`. If it did, add their new pointers to the same commit:
 
    ```bash
    git add docs/_time docs/content/docs

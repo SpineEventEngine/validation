@@ -42,8 +42,9 @@ fun Configuration.substituteJvmRuntime() {
  * the CoreJvm Compiler Gradle plugin adds to the `implementation` configuration.
  *
  * The plugin comes with a version of Validation published before the runtime was renamed.
- * [substituteJvmRuntime] is not enough for a published module: it affects the resolution
- * of dependencies, while the POM lists them as they are declared.
+ * [substituteJvmRuntime] is not enough: it affects the resolution of dependencies, while
+ * the POM of a published module and the dependency report of this build list them
+ * as they are declared.
  *
  * The plugin adds the dependency in its `afterEvaluate` block, and Gradle runs such blocks
  * in the order of their registration. So, call this function after applying the plugin.

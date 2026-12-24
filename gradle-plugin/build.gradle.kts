@@ -130,7 +130,7 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach {
-    // Lets the tests check that the plugin adds the runtime of its own version.
+    // Lets the tests check that the plugin adds the runtime of the pinned version.
     systemProperty("validation.runtime.version", Validation.runtimeVersion)
 }
 

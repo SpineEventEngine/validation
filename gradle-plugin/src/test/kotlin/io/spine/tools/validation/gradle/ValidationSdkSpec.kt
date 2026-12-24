@@ -32,8 +32,10 @@ internal class ValidationSdkSpec {
     }
 
     @Test
-    fun `expose the runtime artifact of its own version`() {
-        val expected = System.getProperty("validation.runtime.version")
+    fun `expose the runtime artifact of the pinned version`() {
+        val expected = requireNotNull(System.getProperty("validation.runtime.version")) {
+            "The build script must pass the version of the runtime to this test."
+        }
         ValidationSdk.runtime.version shouldBe expected
     }
 

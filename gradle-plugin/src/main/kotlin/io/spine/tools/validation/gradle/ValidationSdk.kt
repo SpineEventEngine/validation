@@ -30,7 +30,7 @@ internal object ValidationSdk {
     /**
      * The Maven artifact containing the `io.spine:spine-validation-runtime` module.
      *
-     * The library is developed in its own repository, so its version differs from
+     * The library is developed in its own repository, so its version may differ from
      * the version of the Validation Gradle plugin.
      *
      * @see javaCodegenBundle
