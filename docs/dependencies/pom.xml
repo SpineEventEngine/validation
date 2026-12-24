@@ -74,7 +74,7 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.spine</groupId>
     <artifactId>spine-validation-runtime</artifactId>
-    <version>2.0.0-M2-SNAPSHOT.001</version>
+    <version>2.0.0-M2-SNAPSHOT.002</version>
     <scope>compile</scope>
   </dependency>
   <dependency>
@@ -292,7 +292,7 @@ all modules and does not describe the project structure per-subproject.
   <dependency>
     <groupId>io.spine.tools</groupId>
     <artifactId>dokka-extensions</artifactId>
-    <version>2.0.0-SNAPSHOT.13</version>
+    <version>2.0.0-M1</version>
   </dependency>
   <dependency>
     <groupId>io.spine.tools</groupId>
