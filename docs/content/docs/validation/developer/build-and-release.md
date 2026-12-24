@@ -24,7 +24,7 @@ The repository is a single Gradle build. Subprojects are declared in
 
 | Group          | Modules                               | Role                                                                             |
 |----------------|---------------------------------------|----------------------------------------------------------------------------------|
-| Core library   | `:context`, `:java`, `:jvm-runtime`   | The validation model, the Java code generator, and the runtime library.          |
+| Core library   | `:context`, `:java`                   | The validation model and the Java code generator.                                |
 | Distribution   | `:java-bundle`, `:gradle-plugin`      | Packaging layer that turns the core library into something a consumer can apply. |
 | Tests and docs | `:context-tests`, `:tests:*`, `:docs` | Compilation tests, integration suites, and the documentation site.               |
 
@@ -47,13 +47,17 @@ through Gradle's `extra` properties:
   end="validationVersion">
 </embed-code>
 ```kotlin
-extra.set("validationVersion", "2.0.0-M1")
+extra.set("validationVersion", "2.0.0-M2-SNAPSHOT.001")
 ```
 
 The root build script applies this file under `allprojects { … }` and assigns
 `validationVersion` to `project.version` for every subproject, so a single bump
 in `version.gradle.kts` moves every artifact this repository publishes — there
 is no per-module version state to keep in sync.
+
+The runtime library, `spine-validation-runtime`, is not a part of this build. It is
+developed in the [`validation-runtime`][validation-runtime] repository and has its own
+version, which this repository pins as `Validation.runtimeVersion` under `buildSrc/`.
 
 ## Publishable modules
 
@@ -74,7 +78,6 @@ spinePublishing {
         "java",
         "java-settings",
         "java-bundle",
-        "jvm-runtime",
     )
     modulesWithCustomPublishing = setOf(
         "java-bundle",
@@ -98,12 +101,12 @@ conventions:
 
 <embed-code
   file="$root/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationSdk.kt"
-  start="val jvmRuntime: MavenArtifact"
+  start="val runtime: MavenArtifact"
   end="^    \)">
 </embed-code>
 ```kotlin
-val jvmRuntime: MavenArtifact = Meta.dependency(
-    Module("io.spine", "spine-$infix-jvm-runtime")
+val runtime: MavenArtifact = Meta.dependency(
+    Module("io.spine", "spine-$infix-runtime")
 )
 ```
 
@@ -197,16 +200,16 @@ flowchart LR
     ctx["<b><code>:context</code></b><br/>views, reactions, model"]
     java["<b><code>:java</code></b><br/>renderers, SPI"]
     bundle["<b><code>:java-bundle</code></b><br/>shadow JAR"]
-    runtime["<b><code>:jvm-runtime</code></b><br/>runtime library"]
+    runtime["<b><code>spine-validation-runtime</code></b><br/>runtime library"]
     plugin["<b><code>:gradle-plugin</code></b><br/><code>io.spine.validation</code>"]
     maven["Maven repositories<br/>(GitHub, GCAR)"]
     portal["Gradle Plugin Portal<br/>(milestones and releases)"]
     consumer["Consumer project"]
 
+    runtime -. dependency of .-> ctx
     ctx --> java
     java --> bundle
     bundle --> maven
-    runtime --> maven
     plugin --> maven
     plugin --> portal
     plugin -. records coords of .-> bundle
@@ -275,34 +278,38 @@ emits a new version of the artifacts for downstream consumers to refresh against
 Two kinds of downstream consumer pick up Validation artifacts:
 
 - **Application projects** apply `id("io.spine.validation")` in their
-  `plugins { … }` block. They never reference `:java-bundle` or `:jvm-runtime`
-  directly — the Gradle plugin adds both, and `version.gradle.kts` in *this*
-  repository determines which versions they get. The consumer-side flow is
-  documented in “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
+  `plugins { … }` block. They never reference `:java-bundle` or `spine-validation-runtime`
+  directly — the Gradle plugin adds both. The bundle has the version of the plugin,
+  while the version of the runtime is the one pinned when the plugin was built.
+  The consumer-side flow is documented in “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
 
 - **Tooling projects** that bundle the Validation Compiler into their own
   Spine Compiler distribution. The most prominent example is the
   [CoreJvm Compiler][core-jvm-compiler]: it depends on `:java-bundle` and
-  `:jvm-runtime` directly so the validation pipeline runs as part of the
+  `spine-validation-runtime` directly so the validation pipeline runs as part of the
   CoreJvm code-generation flow without the consumer needing to apply
   `io.spine.validation` separately. The `Validation.javaBundle(version)` and
-  `Validation.runtime(version)` references in
+  `Validation.runtime` references in
   [`gradle-plugin/build.gradle.kts`][gradle-plugin-build] declare the
   coordinates that downstream tooling can resolve symmetrically.
 
-The bundle's coordinates and the runtime's coordinates are deliberately stable
-across this repository's lifetime: renaming either would force a coordinated
-release across every downstream tool that resolves it by name.
+Keep the coordinates of the bundle and the runtime stable: renaming either forces
+a coordinated release across every downstream tool that resolves it by name.
+This happened when the runtime moved to its own repository. Up to `2.0.0-M1`, it was
+published as `spine-validation-jvm-runtime`. Libraries built with that version still
+bring the old artifact, so this build replaces it with the current one. See
+`substituteJvmRuntime()` under `buildSrc/`.
 
 ## What's next
 
 - “[Key modules](key-modules.md)” — one-line descriptions of every module shown
   on this page, plus the test modules.
 - “[Architecture](architecture.md)” — the compile-time/runtime split that
-  motivates the `:java`/`:java-bundle`/`:jvm-runtime` separation.
+  motivates the `:java`/`:java-bundle`/`spine-validation-runtime` separation.
 - “[Testing strategy](testing-strategy.md)” — what each `:tests:*` module
   exists to verify, and how they are wired into the build.
 
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime
 [settings]: https://github.com/SpineEventEngine/validation/blob/master/settings.gradle.kts
 [root-build]: https://github.com/SpineEventEngine/validation/blob/master/build.gradle.kts
 [version-gradle]: https://github.com/SpineEventEngine/validation/blob/master/version.gradle.kts

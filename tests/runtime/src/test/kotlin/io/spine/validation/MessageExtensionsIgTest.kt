@@ -27,7 +27,7 @@ import org.junit.jupiter.api.assertThrows
  * This is a small set of integration tests for extension functions
  * working on compiled Protobuf messages.
  *
- * There is a "sister" test suite under `jvm-runtime` module,
+ * There is a "sister" test suite in the `validation-runtime` repository,
  * which tests the same extensions but on stubs.
  */
 @DisplayName("Validation extensions for `Message` should")

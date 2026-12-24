@@ -72,7 +72,7 @@ code-path:
   - name: "examples"
     path: "../_examples"
   - name: "runtime"
-    path: "../../jvm-runtime"
+    path: "../_runtime"
   - name: "java"
     path: "../../java"
   - name: "context"
@@ -94,7 +94,7 @@ binary). A page references a source root by its name, prefixed with `$`.
 |------------|---------------------|--------------------------------------------------------------------------|
 | `root`     | `../..`             | The Validation repository root — top-level files (`version.gradle.kts`, `build.gradle.kts`, …) and any module not separately mapped. |
 | `examples` | `../_examples`      | The Hello Validation example projects (the submodule above).             |
-| `runtime`  | `../../jvm-runtime` | The `:jvm-runtime` module — runtime library sources used in "[Runtime library](../runtime-library.md)". |
+| `runtime`  | `../_runtime`       | The Validation Runtime submodule, `docs/_runtime/`, pointing at [`SpineEventEngine/validation-runtime`][validation-runtime] — runtime library sources used in "[Runtime library](../runtime-library.md)". |
 | `java`     | `../../java`        | The `:java` module — Java code-generation sources used in "[Java code generation](../java-code-generation.md)". |
 | `context`  | `../../context`     | The `:context` module — the custom-validation context sources.           |
 | `time`     | `../_time`          | The Spine Time submodule used as the implementation example for custom validation. |
@@ -198,3 +198,4 @@ binaries are kept up to date.
 [runtime-library]: https://github.com/SpineEventEngine/validation/blob/master/docs/content/docs/validation/developer/runtime-library.md
 [build-and-release]: https://github.com/SpineEventEngine/validation/blob/master/docs/content/docs/validation/developer/build-and-release.md
 [check-code-embedding]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/check-code-embedding.yml
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime

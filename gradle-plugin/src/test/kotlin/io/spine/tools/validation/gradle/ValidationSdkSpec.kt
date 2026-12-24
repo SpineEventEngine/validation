@@ -27,8 +27,8 @@ internal class ValidationSdkSpec {
 
     @Test
     fun `expose the JVM runtime artifact`() {
-        ValidationSdk.jvmRuntime.group shouldBe "io.spine"
-        ValidationSdk.jvmRuntime.name shouldBe "spine-validation-jvm-runtime"
+        ValidationSdk.runtime.group shouldBe "io.spine"
+        ValidationSdk.runtime.name shouldBe "spine-validation-runtime"
     }
 
     @Test

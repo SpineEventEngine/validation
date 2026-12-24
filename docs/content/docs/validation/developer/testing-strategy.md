@@ -21,13 +21,13 @@ the test modules rather than restating their one-line descriptions.
 
 ## The shape of the test layout
 
-Tests in this repository fall into four bands. Picking the right module is mostly
+Tests of Validation fall into four bands. Picking the right module is mostly
 a question of which band a new test belongs to.
 
 | Band | Concern | Modules |
 |------|---------|---------|
 | Compile-time diagnostics | The Compiler must reject invalid uses of a built-in option with a clear message. | `:context-tests` |
-| Runtime library | `:jvm-runtime` types behave correctly without involving the Compiler at all. | `:jvm-runtime` (in-module tests) |
+| Runtime library | `spine-validation-runtime` types behave correctly without involving the Compiler at all. | The [`validation-runtime`][validation-runtime] repository |
 | End-to-end on built-ins | A `.proto` with built-in options compiles and the generated `validate()` produces the expected report. | `:tests:vanilla`, `:tests:validating`, `:tests:runtime` |
 | Custom extensions | The `ValidationOption` and `MessageValidator` SPIs work end-to-end against a realistic consumer setup. | `:tests:extensions`, `:tests:consumer`, `:tests:consumer-dependency`, `:tests:validator`, `:tests:validator-dependency` |
 
@@ -70,10 +70,10 @@ overflow, and so forth.
 inspect generated code or runtime behaviour. Those belong in `:tests:validating`
 or `:tests:runtime`.
 
-## Runtime library in-module tests
+## Runtime library tests
 
-`:jvm-runtime` ships with its own `src/test/` source set covering the runtime
-types in isolation: `ValidatorRegistry`, `ExceptionFactory`,
+The [`validation-runtime`][validation-runtime] repository has its own `src/test/` source set
+covering the runtime types in isolation: `ValidatorRegistry`, `ExceptionFactory`,
 `ValidationException`, `TemplateString` rendering, `TimestampValidator`, and the
 violation diagnostics under `io.spine.validation.diags`. No Spine Compiler or
 validation code generation is involved — these are unit tests on the public
@@ -211,7 +211,7 @@ generated wiring that calls into the registry from local messages.
 When in doubt, work down this list:
 
 1. Is the test asserting that the **Compiler should fail** on a malformed `.proto`? → **`:context-tests`**.
-2. Is the test exercising a runtime type **without involving the Compiler**? → **`:jvm-runtime` in-module tests**.
+2. Is the test exercising a runtime type **without involving the Compiler**? → the tests in the **[`validation-runtime`][validation-runtime]** repository.
 3. Is the test exercising a **built-in option's behaviour** through generated code? → **`:tests:validating`**.
 4. Is the test about **runtime semantics that span options** — `validate()` mechanics, oneof dispatch, enclosed messages, McJava interop? → **`:tests:runtime`**.
 5. Is the test about a **custom `ValidationOption`** being discovered and applied? → **`:tests:consumer`** (with fixtures from `:tests:extensions` and `:tests:consumer-dependency`).
@@ -264,3 +264,4 @@ A handful of conventions keep specs across the suites consistent:
 [range-reaction-spec]: https://github.com/SpineEventEngine/validation/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/RangeReactionSpec.kt
 [compilation-error-test]: https://github.com/SpineEventEngine/validation/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/CompilationErrorTest.kt
 [truth]: https://truth.dev/
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime

@@ -373,13 +373,13 @@ consumer-facing version of the same SPI is covered by
 - [Java code generation](java-code-generation.md) — how the populated projections become
   validation code in `:java`.
 - [Runtime library](runtime-library.md) — what the generated code calls into at execution
-  time in `:jvm-runtime`.
+  time in `spine-validation-runtime`.
 - [Adding a new built-in validation option](adding-a-built-in-option.md) — the
   contributor walkthrough that ties this page to the rest of the guide.
 
 [option-name]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/OptionName.kt
 [option-names]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/option/OptionNames.kt
 [bound-pkg]: https://github.com/SpineEventEngine/validation/tree/master/context/src/main/kotlin/io/spine/tools/validation/bound
-[standard-placeholder]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
+[standard-placeholder]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
 [default-message]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/DefaultErrorMessage.kt
 [validation-option-spi]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt

@@ -333,7 +333,7 @@ consumer-facing variant of the same SPI is covered by
 
 ## What's next
 
-- [Runtime library](runtime-library.md) — the types in `:jvm-runtime` that the
+- [Runtime library](runtime-library.md) — the types in `spine-validation-runtime` that the
   generated code calls into at execution time.
 - [Extension points](extension-points.md) — the public extension surface built around
   `ValidationOption` and `MessageValidator`.

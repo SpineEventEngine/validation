@@ -24,7 +24,6 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import io.spine.dependency.local.Validation
 import io.spine.gradle.SpineTaskGroup
 import io.spine.gradle.publish.PublicationChecksums
 import io.spine.gradle.publish.SpinePublishing
@@ -119,10 +118,6 @@ tasks.shadowJar {
         "javax/annotation/**",
         "org/intellij/**",
         "org/jetbrains/**",
-
-        // Exclude the descriptor set file which comes from `spine-validation-jvm-runtime`
-        // used to build Validation itself.
-        "io.spine.validation_jvm-runtime_main_${Validation.version}.desc",
     )
 
     isZip64 = true  /* The archive has way too many items. So using the Zip64 mode. */

@@ -88,7 +88,7 @@ internal class ValidationGradlePluginSpec {
     fun `add the validation runtime as an 'implementation' dependency`() {
         val implementation = project.configurations.getByName("implementation")
         val hasRuntime = implementation.dependencies.any {
-            it.name == "spine-validation-jvm-runtime"
+            it.name == "spine-validation-runtime"
         }
         hasRuntime shouldBe true
     }

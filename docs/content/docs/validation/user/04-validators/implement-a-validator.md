@@ -140,4 +140,4 @@ to the nested field in error (for example, to `starts_at.seconds`).
 - [Developer's guide](../../developer/overview-and-audience.md)
 
 
-[TimestampValidator]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/TimestampValidator.kt
+[TimestampValidator]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/TimestampValidator.kt

@@ -15,6 +15,7 @@
 import io.spine.dependency.boms.BomsPlugin
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.TestLib
+import io.spine.dependency.local.Validation
 import io.spine.gradle.report.license.LicenseReporter
 
 plugins {
@@ -36,7 +37,7 @@ spine {
 
 dependencies {
     spineCompiler(project(":java"))
-    implementation(project(":jvm-runtime"))
+    implementation(Validation.runtime)
 
     testImplementation(Base.lib)
     testImplementation(TestLib.lib)

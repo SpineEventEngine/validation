@@ -14,6 +14,7 @@
 
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.Compiler
+import io.spine.dependency.local.Validation
 
 buildscript {
     standardSpineSdkRepositories()
@@ -40,12 +41,13 @@ plugins {
 }
 
 apply(plugin = "io.spine.core-jvm")
+removeJvmRuntimeDependency()
 
 dependencies {
     api(Compiler.backend)
     api(Compiler.jvm)
     implementation(Base.lib)
-    api(project(":jvm-runtime"))
+    api(Validation.runtime)
 }
 
 afterEvaluate {

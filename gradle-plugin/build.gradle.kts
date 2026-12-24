@@ -66,7 +66,7 @@ artifactMeta {
         // Add Validation module dependencies that we use for project configuration
         // to which the Validation Gradle Plugin is applied.
         Validation.javaBundle(validationVersion),
-        Validation.runtime(validationVersion),
+        Validation.runtime,
     )
     excludeConfigurations {
         containing(*buildToolConfigurations)

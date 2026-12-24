@@ -27,7 +27,6 @@ include(
     "gradle-plugin",
     "java",
     "java-settings",
-    "jvm-runtime",
     "java-bundle",
     ":tests",
     ":tests:extensions",

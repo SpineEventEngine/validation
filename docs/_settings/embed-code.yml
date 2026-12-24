@@ -4,7 +4,7 @@ code-path:
   - name: "examples"
     path: "../_examples"
   - name: "runtime"
-    path: "../../jvm-runtime"
+    path: "../_runtime"
   - name: "java"
     path: "../../java"
   - name: "context"

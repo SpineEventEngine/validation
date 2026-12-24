@@ -54,7 +54,7 @@ implementation, decide:
   the *primary's* projection. See
   “[Companion options](validation-model.md#companion-options)”.
 - **Whether the option needs runtime helpers.** Most options compile down to inline Java
-  that uses only types already in `:jvm-runtime`. A few — for example, `(pattern)` —
+  that uses only types already in `spine-validation-runtime`. A few — for example, `(pattern)` —
   introduce new placeholders or share a runtime helper class. Plan this up front; it
   affects which modules you change.
 
@@ -404,19 +404,21 @@ following the `SetOnceRenderer` pattern, not a generator slot. See
 ## 5. Add runtime support if needed
 
 Most options compile to inline Java that uses only types already exported by
-`:jvm-runtime`: `ConstraintViolation`, `TemplateString`, `FieldPath`, the
+`spine-validation-runtime`: `ConstraintViolation`, `TemplateString`, `FieldPath`, the
 `Validate` entry points, and string placeholder keys validated by the compiler model. No
 runtime change is required for the average new option.
 
-A new option needs runtime work in three cases:
+A new option needs runtime work in three cases. The runtime library is in
+a [separate repository](https://github.com/SpineEventEngine/validation-runtime), so publish
+the change there first, and then update `Validation.runtimeVersion` in this repository:
 
 - **It introduces a new error placeholder.** Add the placeholder to
-  [`StandardPlaceholder`][standard-placeholder] in `:jvm-runtime`, then use it from the reaction
-  and generator. This shared enum update is required, but no additional runtime logic or
+  [`StandardPlaceholder`][standard-placeholder] in `spine-validation-runtime`, then use it from
+  the reaction and generator. This shared enum update is required, but no additional runtime logic or
   `TemplateString` schema change is needed because the runtime stores placeholder keys as strings.
 - **It needs a shared runtime helper.** If the option's generated code would otherwise
   inline a non-trivial routine into every `validate()` body, factor it out as a `static`
-  helper in `:jvm-runtime` and call it from the generated code instead. This is rare;
+  helper in `spine-validation-runtime` and call it from the generated code instead. This is rare;
   the generated `if (…) { violations.add(…) }` blocks are deliberately self-contained.
 - **It changes the violation schema.** New fields on `ConstraintViolation` or
   `ValidationError` are wire-visible — these Protobuf types cross process boundaries,
@@ -538,7 +540,7 @@ too.
 [views-proto]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/proto/spine/validation/views.proto
 [validation-plugin]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt
 [default-message]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/DefaultErrorMessage.kt
-[standard-placeholder]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
+[standard-placeholder]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
 [option-generator-pkg]: https://github.com/SpineEventEngine/validation/tree/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/option
 [java-validation-renderer]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationRenderer.kt
 [set-once-renderer]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/setonce/SetOnceRenderer.kt

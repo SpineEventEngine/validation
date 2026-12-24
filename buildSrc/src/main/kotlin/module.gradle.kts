@@ -105,6 +105,7 @@ fun Module.forceConfigurations() {
         excludeProtobufLite()
 
         all {
+            substituteJvmRuntime()
             // NB: no `isDokka` guard, unlike the `jvm-module` and `kmp-module`
             // convention plugins. Dokka's generator runtime transitively
             // requests an `io.spine:spine-base` version that is no longer

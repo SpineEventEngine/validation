@@ -80,7 +80,6 @@ spinePublishing {
         "java",
         "java-settings",
         "java-bundle",
-        "jvm-runtime",
     )
     modulesWithCustomPublishing = setOf(
         "java-bundle",

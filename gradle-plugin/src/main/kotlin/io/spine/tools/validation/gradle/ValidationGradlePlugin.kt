@@ -86,7 +86,7 @@ private fun Project.configureValidation() {
     //     the generated code. This includes current and new implementation for validation
     //     rules for the already existing generated Protobuf code.
     //
-    addDependency("implementation", ValidationSdk.jvmRuntime)
+    addDependency("implementation", ValidationSdk.runtime)
 }
 
 /**
