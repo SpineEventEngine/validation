@@ -29,7 +29,7 @@ internal class RequiredNumberIgTest {
      * Now the test simply accepts the fact that the option set on
      * a number field accepts the default value.
      *
-     * We should probably [do more](https://github.com/SpineEventEngine/validation/issues/145).
+     * We should probably [do more](https://github.com/SpineEventEngine/validation-compiler/issues/145).
      */
     @Test
     fun `not cause validation errors`() {

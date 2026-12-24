@@ -179,8 +179,8 @@ build.
 - "[Procedures](procedures.md)" — the recipes that combine these tasks into
   end-to-end contributor workflows.
 
-[docs-build]: https://github.com/SpineEventEngine/validation/blob/master/docs/build.gradle.kts
-[update-plugin-version]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/io/spine/gradle/docs/UpdatePluginVersion.kt
-[version-gradle]: https://github.com/SpineEventEngine/validation/blob/master/version.gradle.kts
-[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
-[check-code-embedding]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/check-code-embedding.yml
+[docs-build]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/build.gradle.kts
+[update-plugin-version]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/io/spine/gradle/docs/UpdatePluginVersion.kt
+[version-gradle]: https://github.com/SpineEventEngine/validation-compiler/blob/master/version.gradle.kts
+[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
+[check-code-embedding]: https://github.com/SpineEventEngine/validation-compiler/blob/master/.github/workflows/check-code-embedding.yml

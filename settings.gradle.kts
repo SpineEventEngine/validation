@@ -19,7 +19,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = "validation"
+rootProject.name = "validation-compiler"
 
 include(
     "context",

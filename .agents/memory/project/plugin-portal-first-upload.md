@@ -45,7 +45,7 @@ has them. If the Portal rejects the `html-docs` JAR in that step, nothing is upl
 drop that artifact from `pluginMaven` in `gradle-plugin/build.gradle.kts`. If it rejects
 the JAR only on upload, the Maven repositories may already have the version: drop the
 artifact and publish the next version. Also, before merging that version, check the
-credentials: `gh api repos/SpineEventEngine/validation/actions/organization-secrets` must
+credentials: `gh api repos/SpineEventEngine/validation-compiler/actions/organization-secrets` must
 list `GRADLE_PORTAL_CREDENTIALS_KEY` (the command shows names only), and the `.gpg` file
 must still match the one in tool-base.
 

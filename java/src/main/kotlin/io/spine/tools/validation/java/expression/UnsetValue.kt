@@ -46,7 +46,7 @@ import io.spine.tools.validation.java.expression.UnsetValue.forField
  * instances of [Value] which represent values of Protobuf message fields, which are not set.
  */
 // TODO:2025-03-12:yevhenii.nadtochii: `EmptyFieldCheck` should not need this object.
-//  See issue: https://github.com/SpineEventEngine/validation/issues/199
+//  See issue: https://github.com/SpineEventEngine/validation-compiler/issues/199
 public object UnsetValue {
 
     /**

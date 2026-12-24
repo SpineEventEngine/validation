@@ -98,7 +98,7 @@ internal class JavaValidationRenderer(
     /**
      * Returns code generators for the built-in options.
      *
-     * When [validation #199](https://github.com/SpineEventEngine/validation/issues/199)
+     * When [validation #199](https://github.com/SpineEventEngine/validation-compiler/issues/199)
      * is addressed, all generators must be created outside of [JavaValidationRenderer],
      * and just passed to the renderer.
      *

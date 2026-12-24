@@ -75,7 +75,7 @@ artifactMeta {
 
 gradlePlugin {
     website.set("https://spine.io/")
-    vcsUrl.set("https://github.com/SpineEventEngine/validation.git")
+    vcsUrl.set("https://github.com/SpineEventEngine/validation-compiler.git")
     plugins {
         val pluginTags = listOf(
             "validation",

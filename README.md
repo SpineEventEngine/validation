@@ -134,12 +134,12 @@ You can define your own Protobuf options and code-generation logic. See the
 - [Examples: `hello-validation`][examples]
 - [Spine Event Engine][spine-home]
 
-[codecov]: https://codecov.io/gh/SpineEventEngine/validation
-[codecov-badge]: https://codecov.io/gh/SpineEventEngine/validation/branch/master/graph/badge.svg
+[codecov]: https://codecov.io/gh/SpineEventEngine/validation-compiler
+[codecov-badge]: https://codecov.io/gh/SpineEventEngine/validation-compiler/branch/master/graph/badge.svg
 [license-badge]: https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat
 [license]: http://www.apache.org/licenses/LICENSE-2.0
-[gh-actions]: https://github.com/SpineEventEngine/validation/actions
-[ubuntu-build-badge]: https://github.com/SpineEventEngine/validation/actions/workflows/build-on-ubuntu.yml/badge.svg
+[gh-actions]: https://github.com/SpineEventEngine/validation-compiler/actions
+[ubuntu-build-badge]: https://github.com/SpineEventEngine/validation-compiler/actions/workflows/build-on-ubuntu.yml/badge.svg
 [docs-badge]: https://img.shields.io/badge/docs-spine.io-blue.svg?style=flat
 [docs]: https://spine.io/docs/validation/
 
@@ -147,7 +147,7 @@ You can define your own Protobuf options and code-generation logic. See the
 [adding-to-build]: https://spine.io/docs/validation/user/01-getting-started/adding-to-build/
 [options-docs]: https://spine.io/docs/validation/user/03-built-in-options/
 [custom-validation]: https://spine.io/docs/validation/user/05-custom-validation/
-[gh-project]: https://github.com/SpineEventEngine/validation
-[issues]: https://github.com/SpineEventEngine/validation/issues/new
+[gh-project]: https://github.com/SpineEventEngine/validation-compiler
+[issues]: https://github.com/SpineEventEngine/validation-compiler/issues/new
 [examples]: https://github.com/spine-examples/hello-validation
 [spine-home]: https://spine.io/

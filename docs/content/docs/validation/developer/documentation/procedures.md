@@ -324,9 +324,9 @@ for any build, test, or release questions.
 - "[Build tasks](build-tasks.md)" — reference for every Gradle task
   these recipes invoke.
 
-[version-gradle]: https://github.com/SpineEventEngine/validation/blob/master/version.gradle.kts
-[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
-[embed-code-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/_settings/embed-code.yml
+[version-gradle]: https://github.com/SpineEventEngine/validation-compiler/blob/master/version.gradle.kts
+[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
+[embed-code-yml]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/_settings/embed-code.yml
 [doc-guidelines]: https://github.com/SpineEventEngine/agents/blob/master/guidelines/documentation.md
 [theme-updates]: https://github.com/SpineEventEngine/site-commons#theme-updates
 [embed-code-go]: https://github.com/SpineEventEngine/embed-code-go

@@ -87,7 +87,7 @@ spinePublishing {
     )
     destinations = with(PublishingRepos) {
         setOf(
-            gitHub("validation"),
+            gitHub("validation-compiler"),
             cloudArtifactRegistry
         )
     }

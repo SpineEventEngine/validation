@@ -47,7 +47,7 @@ The compiler plugin is structured as two layers:
   `(set_once)`, whose semantics modify builder behavior rather than add a check.
 
 The base plugin class lives in
-[`ValidationPlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt)
+[`ValidationPlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt)
 and registers the built-in views and reactions:
 
 <embed-code
@@ -99,7 +99,7 @@ public abstract class ValidationPlugin(
 ```
 
 The Java implementation in
-[`JavaValidationPlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationPlugin.kt)
+[`JavaValidationPlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationPlugin.kt)
 adds the Java renderers and folds in any custom options discovered through the SPI:
 
 <embed-code
@@ -120,7 +120,7 @@ public open class JavaValidationPlugin : ValidationPlugin(
 
 `customOptions` is loaded via `ServiceLoader<ValidationOption>`, which is what makes the
 plugin extensible without recompiling the Validation library. See
-[`ValidationOption.kt`](https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt)
+[`ValidationOption.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt)
 for the SPI itself, and the “[Custom validation](../user/05-custom-validation/)” section of
 the User's Guide for the consumer-facing walkthrough.
 
@@ -159,7 +159,7 @@ Two small modules exist purely to make the plugin usable from a consumer project
   `spine-validation-runtime` to the consumer's `implementation` configuration so generated
   code compiles and runs.
   See
-  [`ValidationGradlePlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt).
+  [`ValidationGradlePlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt).
 
 ## The end-to-end picture
 

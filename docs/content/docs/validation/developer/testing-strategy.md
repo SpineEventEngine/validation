@@ -262,7 +262,7 @@ A handful of conventions keep specs across the suites consistent:
   fit into the multi-project build.
 
 [prototap]: https://github.com/SpineEventEngine/ProtoTap
-[range-reaction-spec]: https://github.com/SpineEventEngine/validation/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/RangeReactionSpec.kt
-[compilation-error-test]: https://github.com/SpineEventEngine/validation/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/CompilationErrorTest.kt
+[range-reaction-spec]: https://github.com/SpineEventEngine/validation-compiler/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/RangeReactionSpec.kt
+[compilation-error-test]: https://github.com/SpineEventEngine/validation-compiler/blob/master/context-tests/src/test/kotlin/io/spine/tools/validation/CompilationErrorTest.kt
 [truth]: https://truth.dev/
 [validation-runtime]: https://github.com/SpineEventEngine/validation-runtime

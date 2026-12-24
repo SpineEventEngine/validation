@@ -85,7 +85,7 @@ spinePublishing {
     )
     destinations = with(PublishingRepos) {
         setOf(
-            gitHub("validation"),
+            gitHub("validation-compiler"),
             cloudArtifactRegistry
         )
     }
@@ -229,7 +229,7 @@ The publication targets are configured in the `spinePublishing { destinations }`
 block above. The library artifacts and the Gradle plugin go to:
 
 - The repository's [GitHub Packages registry][github-packages-validation]
-  (`gitHub("validation")` resolves to `maven.pkg.github.com/SpineEventEngine/validation`).
+  (`gitHub("validation-compiler")` resolves to `maven.pkg.github.com/SpineEventEngine/validation-compiler`).
 - Spine's Google Cloud Artifact Registry (`cloudArtifactRegistry`).
 
 `java-gradle-plugin` publishes the Gradle plugin together with its plugin
@@ -311,19 +311,19 @@ bring the old artifact, so this build replaces it with the current one. See
   exists to verify, and how they are wired into the build.
 
 [validation-runtime]: https://github.com/SpineEventEngine/validation-runtime
-[settings]: https://github.com/SpineEventEngine/validation/blob/master/settings.gradle.kts
-[root-build]: https://github.com/SpineEventEngine/validation/blob/master/build.gradle.kts
-[version-gradle]: https://github.com/SpineEventEngine/validation/blob/master/version.gradle.kts
-[module-convention]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/module.gradle.kts
-[fat-jar-convention]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/fat-jar.gradle.kts
-[java-bundle-build]: https://github.com/SpineEventEngine/validation/blob/master/java-bundle/build.gradle.kts
-[gradle-plugin-build]: https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/build.gradle.kts
-[validation-sdk]: https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationSdk.kt
-[validation-gradle-plugin]: https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt
-[gradle-plugin-meta]: https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/Meta.kt
-[publish-workflow]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/publish.yml
+[settings]: https://github.com/SpineEventEngine/validation-compiler/blob/master/settings.gradle.kts
+[root-build]: https://github.com/SpineEventEngine/validation-compiler/blob/master/build.gradle.kts
+[version-gradle]: https://github.com/SpineEventEngine/validation-compiler/blob/master/version.gradle.kts
+[module-convention]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/module.gradle.kts
+[fat-jar-convention]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/fat-jar.gradle.kts
+[java-bundle-build]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java-bundle/build.gradle.kts
+[gradle-plugin-build]: https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/build.gradle.kts
+[validation-sdk]: https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationSdk.kt
+[validation-gradle-plugin]: https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt
+[gradle-plugin-meta]: https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/Meta.kt
+[publish-workflow]: https://github.com/SpineEventEngine/validation-compiler/blob/master/.github/workflows/publish.yml
 [shadow]: https://gradleup.com/shadow/
-[github-packages-validation]: https://github.com/SpineEventEngine/validation/packages
+[github-packages-validation]: https://github.com/SpineEventEngine/validation-compiler/packages
 [plugin-portal]: https://plugins.gradle.org/
 [core-jvm-compiler]: https://github.com/SpineEventEngine/core-jvm-compiler
 [running-builds]: https://github.com/SpineEventEngine/agents/blob/master/guidelines/running-builds.md

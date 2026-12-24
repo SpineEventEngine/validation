@@ -29,7 +29,7 @@ import io.spine.tools.validation.java.generate.MessageScope
  * using [io.spine.tools.compiler.jvm.JavaValueConverter].
  */
 // TODO:2025-03-12:yevhenii.nadtochii: This trait can go without `JavaValueConverter`.
-//  See issue: https://github.com/SpineEventEngine/validation/issues/199
+//  See issue: https://github.com/SpineEventEngine/validation-compiler/issues/199
 public interface EmptyFieldCheck {
 
     /**

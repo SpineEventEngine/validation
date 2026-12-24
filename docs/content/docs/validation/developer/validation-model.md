@@ -377,9 +377,9 @@ consumer-facing version of the same SPI is covered by
 - [Adding a new built-in validation option](adding-a-built-in-option.md) — the
   contributor walkthrough that ties this page to the rest of the guide.
 
-[option-name]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/OptionName.kt
-[option-names]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/option/OptionNames.kt
-[bound-pkg]: https://github.com/SpineEventEngine/validation/tree/master/context/src/main/kotlin/io/spine/tools/validation/bound
+[option-name]: https://github.com/SpineEventEngine/validation-compiler/blob/master/context/src/main/kotlin/io/spine/tools/validation/OptionName.kt
+[option-names]: https://github.com/SpineEventEngine/validation-compiler/blob/master/context/src/main/kotlin/io/spine/tools/validation/option/OptionNames.kt
+[bound-pkg]: https://github.com/SpineEventEngine/validation-compiler/tree/master/context/src/main/kotlin/io/spine/tools/validation/bound
 [standard-placeholder]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
-[default-message]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/DefaultErrorMessage.kt
-[validation-option-spi]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt
+[default-message]: https://github.com/SpineEventEngine/validation-compiler/blob/master/context/src/main/kotlin/io/spine/tools/validation/DefaultErrorMessage.kt
+[validation-option-spi]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt
