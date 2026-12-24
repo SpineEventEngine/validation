@@ -19,7 +19,7 @@ and what API you get at runtime.
 The built-in validation options are defined in `spine/options.proto`.
 
 The file comes in the `spine-base.jar` artifact, which is an API dependency
-of the Validation runtime library (`spine-validation-java-runtime.jar`) added
+of the Validation runtime library (`spine-validation-runtime.jar`) added
 to your project by the Validation Gradle plugin.
 
 To use an option, import the proto that defines it and annotate your fields and messages.

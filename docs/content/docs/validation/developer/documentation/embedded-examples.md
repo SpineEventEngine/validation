@@ -11,16 +11,18 @@ content into Markdown files. This keeps the snippets in lock-step with the code
 they document: when a method signature, a Protobuf option, or an example
 project file changes, the documentation either updates automatically (when
 `:docs:embedCode` runs) or fails CI (when `:docs:checkSamples` runs against
-a stale page). There are four source pools the documentation pulls from:
+a stale page). There are five source pools the documentation pulls from:
 
 1. The Validation library code itself — the repository root and the
-   production modules under it, exposed through the `root`, `runtime`,
-   `java`, and `context` source roots.
-2. The Validation examples — the `docs/_examples/` Git submodule, exposed
+   production modules under it, exposed through the `root`, `java`, and
+   `context` source roots.
+2. The Validation runtime library — the `docs/_runtime/` Git submodule,
+   exposed through the `runtime` source root.
+3. The Validation examples — the `docs/_examples/` Git submodule, exposed
    through the `examples` source root.
-3. The Spine Time library — the `docs/_time/` Git submodule, exposed
+4. The Spine Time library — the `docs/_time/` Git submodule, exposed
    through the `time` source root.
-4. The documentation tree — the `docs/` directory, exposed through the
+5. The documentation tree — the `docs/` directory, exposed through the
    `docs` source root.
 
 ## Example sources

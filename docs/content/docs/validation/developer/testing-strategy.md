@@ -211,7 +211,8 @@ generated wiring that calls into the registry from local messages.
 When in doubt, work down this list:
 
 1. Is the test asserting that the **Compiler should fail** on a malformed `.proto`? → **`:context-tests`**.
-2. Is the test exercising a runtime type **without involving the Compiler**? → the tests in the **[`validation-runtime`][validation-runtime]** repository.
+2. Is the test exercising a runtime type **without involving the Compiler**?
+   → the tests in the **[`validation-runtime`][validation-runtime]** repository.
 3. Is the test exercising a **built-in option's behaviour** through generated code? → **`:tests:validating`**.
 4. Is the test about **runtime semantics that span options** — `validate()` mechanics, oneof dispatch, enclosed messages, McJava interop? → **`:tests:runtime`**.
 5. Is the test about a **custom `ValidationOption`** being discovered and applied? → **`:tests:consumer`** (with fixtures from `:tests:extensions` and `:tests:consumer-dependency`).

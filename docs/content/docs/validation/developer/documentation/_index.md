@@ -30,6 +30,7 @@ Go-based code-embedding tool. The top-level layout is:
 | `build.gradle.kts` | Gradle build script for the `:docs` subproject. See "[Build tasks](build-tasks.md)". |
 | `_preview/`      | Hugo project root used to render and serve the site locally.               |
 | `_examples/`     | Git submodule with the Hello Validation example projects.                  |
+| `_runtime/`      | Git submodule with the Validation runtime library.                         |
 | `_time/`         | Git submodule with the Spine Time library, used as the implementation example for custom validation. |
 | `_settings/`     | Configuration for the code-embedding tool — see "[Embedded examples](embedded-examples.md)". |
 | `_script/`       | Shell scripts that the Gradle tasks shell out to.                          |
@@ -63,8 +64,8 @@ This split has two practical consequences for contributors:
   `docs/build.gradle.kts`, what each does, and how they depend on each
   other.
 - "[Embedded examples](embedded-examples.md)" — how source code from the
-  Validation modules and the `_examples`/`_time` submodules ends up inside
-  the documentation pages.
+  Validation modules and the `_examples`, `_runtime`, and `_time` submodules
+  ends up inside the documentation pages.
 - "[External tooling](tooling.md)" — the `site-commons` Hugo theme and the
   `embed-code-go` tool, including how each is wired into the build.
 - "[Procedures](procedures.md)" — step-by-step recipes for the recurring

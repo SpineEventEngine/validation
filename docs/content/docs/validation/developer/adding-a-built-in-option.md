@@ -409,13 +409,14 @@ Most options compile to inline Java that uses only types already exported by
 runtime change is required for the average new option.
 
 A new option needs runtime work in three cases. The runtime library is in
-a [separate repository](https://github.com/SpineEventEngine/validation-runtime), so publish
-the change there first, and then update `Validation.runtimeVersion` in this repository:
+a [separate repository][validation-runtime], so publish the change there first,
+and then update `Validation.runtimeVersion` in this repository:
 
 - **It introduces a new error placeholder.** Add the placeholder to
   [`StandardPlaceholder`][standard-placeholder] in `spine-validation-runtime`, then use it from
-  the reaction and generator. This shared enum update is required, but no additional runtime logic or
-  `TemplateString` schema change is needed because the runtime stores placeholder keys as strings.
+  the reaction and generator. This shared enum update is required, but no additional runtime
+  logic or `TemplateString` schema change is needed because the runtime stores placeholder
+  keys as strings.
 - **It needs a shared runtime helper.** If the option's generated code would otherwise
   inline a non-trivial routine into every `validate()` body, factor it out as a `static`
   helper in `spine-validation-runtime` and call it from the generated code instead. This is rare;
@@ -540,6 +541,7 @@ too.
 [views-proto]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/proto/spine/validation/views.proto
 [validation-plugin]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt
 [default-message]: https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/DefaultErrorMessage.kt
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime
 [standard-placeholder]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
 [option-generator-pkg]: https://github.com/SpineEventEngine/validation/tree/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/option
 [java-validation-renderer]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationRenderer.kt

@@ -103,7 +103,9 @@ Runs `_script/embed-code`. The script first runs
 git submodule update --remote --merge --recursive
 ```
 
-so that `_examples/` and `_time/` track their default remote branches. It
+so that `_examples/`, `_runtime/`, and `_time/` track their default remote
+branches. If this moves a submodule, commit its new pointer together with the
+updated pages, because CI checks the snippets against the committed one. It
 then invokes the macOS binary matching the host architecture —
 `embed-code-macos` on Apple silicon, `embed-code-macos-x86_64` on Intel —
 with `-mode="embed"` and the configuration at

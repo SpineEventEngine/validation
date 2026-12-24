@@ -281,7 +281,8 @@ Two kinds of downstream consumer pick up Validation artifacts:
   `plugins { … }` block. They never reference `:java-bundle` or `spine-validation-runtime`
   directly — the Gradle plugin adds both. The bundle has the version of the plugin,
   while the version of the runtime is the one pinned when the plugin was built.
-  The consumer-side flow is documented in “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
+  The consumer-side flow is documented in
+  “[Adding Validation to your build](../user/01-getting-started/adding-to-build.md)”.
 
 - **Tooling projects** that bundle the Validation Compiler into their own
   Spine Compiler distribution. The most prominent example is the
@@ -291,12 +292,12 @@ Two kinds of downstream consumer pick up Validation artifacts:
   `io.spine.validation` separately. The `Validation.javaBundle(version)` and
   `Validation.runtime` references in
   [`gradle-plugin/build.gradle.kts`][gradle-plugin-build] declare the
-  coordinates that downstream tooling can resolve symmetrically.
+  coordinates that downstream tooling can resolve.
 
 Keep the coordinates of the bundle and the runtime stable: renaming either forces
 a coordinated release across every downstream tool that resolves it by name.
-This happened when the runtime moved to its own repository. Up to `2.0.0-M1`, it was
-published as `spine-validation-jvm-runtime`. Libraries built with that version still
+The runtime was renamed when it moved to its own repository. Up to `2.0.0-M1`, it was
+published as `spine-validation-jvm-runtime`. Libraries built with those versions still
 bring the old artifact, so this build replaces it with the current one. See
 `substituteJvmRuntime()` under `buildSrc/`.
 
