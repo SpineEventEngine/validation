@@ -33,7 +33,7 @@ object Validation {
     /**
      * The version of the Validation [runtime] library.
      */
-    const val runtimeVersion = "2.0.0-M2-SNAPSHOT.002"
+    const val runtimeVersion = "2.0.0-M2-SNAPSHOT.003"
 
     /**
      * The version of the Validation compiler artifacts.
