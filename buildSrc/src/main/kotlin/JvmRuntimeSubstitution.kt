@@ -19,9 +19,15 @@ import org.gradle.api.artifacts.Configuration
 /**
  * Replaces the former module of the Validation runtime with [Validation.runtime].
  *
- * The libraries published before the runtime was renamed, such as Time, still bring
+ * The libraries published before the runtime was renamed still bring
  * [Validation.jvmRuntimeModule] transitively. For Gradle, it is unrelated to the current
  * module. Without this substitution, the same classes would come from both.
+ *
+ * The rule applies only to the configuration being resolved. It is not inherited by
+ * the projects that depend on this one. So, call this function in every project
+ * with code, either directly or via a convention plugin.
+ *
+ * Delete this function when no dependency of this build brings the former module.
  */
 fun Configuration.substituteJvmRuntime() {
     resolutionStrategy.dependencySubstitution {
@@ -39,8 +45,10 @@ fun Configuration.substituteJvmRuntime() {
  * [substituteJvmRuntime] is not enough for a published module: it affects the resolution
  * of dependencies, while the POM lists them as they are declared.
  *
- * The plugin adds the dependency in its `afterEvaluate` block. So, call this function
- * after applying the plugin.
+ * The plugin adds the dependency in its `afterEvaluate` block, and Gradle runs such blocks
+ * in the order of their registration. So, call this function after applying the plugin.
+ *
+ * Delete this function when the CoreJvm Compiler adds the current module.
  */
 fun Project.removeJvmRuntimeDependency() {
     afterEvaluate {

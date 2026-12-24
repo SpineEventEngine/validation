@@ -129,6 +129,11 @@ dependencies {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // Lets the tests check that the plugin adds the runtime of its own version.
+    systemProperty("validation.runtime.version", Validation.runtimeVersion)
+}
+
 // Change the `artifactId` to have the `validation-` prefix, and add the HTML docs.
 // This is needed because this module has custom publication.
 afterEvaluate {

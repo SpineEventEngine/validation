@@ -33,6 +33,8 @@ plugins {
 }
 LicenseReporter.generateReportIn(project)
 
+configurations.all { substituteJvmRuntime() }
+
 dependencies {
     val contextProject = project(":context")
     implementation(contextProject)

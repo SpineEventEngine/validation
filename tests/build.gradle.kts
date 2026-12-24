@@ -104,6 +104,7 @@ fun Project.applyPlugins() {
     apply(plugin = "com.google.protobuf")
     if (project.name in applyCoreJvmCompiler) {
         apply(plugin = CoreJvmCompiler.pluginId)
+        removeJvmRuntimeDependency()
     } else {
         apply(plugin = Compiler.pluginId)
     }
