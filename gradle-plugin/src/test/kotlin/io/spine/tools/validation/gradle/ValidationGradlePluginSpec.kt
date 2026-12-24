@@ -28,6 +28,7 @@ import io.spine.tools.compiler.gradle.api.compilerWorkingDir
 import io.spine.tools.compiler.gradle.plugin.LaunchSpineCompiler
 import io.spine.tools.compiler.params.WorkingDirectory
 import io.spine.tools.gradle.lib.spineExtension
+import java.io.File
 import org.gradle.api.Project
 import org.gradle.api.Task
 import org.gradle.api.internal.project.ProjectInternal
@@ -40,6 +41,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import io.spine.tools.compiler.gradle.plugin.Plugin as CompilerGradlePlugin
 
 /**
@@ -47,7 +49,8 @@ import io.spine.tools.compiler.gradle.plugin.Plugin as CompilerGradlePlugin
  *
  * When the plugin is applied to a project, it registers the `validation` extension,
  * applies the Protobuf and Spine Compiler Gradle plugins on the user's behalf, and
- * adds the validation runtime as an `implementation` dependency.
+ * adds the validation runtime as an `implementation` dependency. It also declares that
+ * the runtime replaces its former module.
  *
  * When the project is evaluated with validation enabled, the plugin registers
  * the [WriteValidationSettings] task and makes the [LaunchSpineCompiler] tasks
@@ -91,6 +94,28 @@ internal class ValidationGradlePluginSpec {
             it.name == "spine-validation-runtime"
         }
         hasRuntime shouldBe true
+    }
+
+    @Test
+    fun `replace the former runtime brought by another library`(@TempDir repository: File) {
+        val runtime = ValidationSdk.runtime
+        val former = "${ValidationSdk.formerRuntimeModule}:2.0.0-M1"
+        val library = "org.example:library:1.0"
+        repository.run {
+            publish("${runtime.group}:${runtime.name}:${runtime.version}")
+            publish(former)
+            publish(library, dependency = former)
+        }
+        project.repositories.maven { it.setUrl(repository.toURI()) }
+        project.dependencies.add("implementation", library)
+
+        val modules = project.configurations.getByName("runtimeClasspath")
+            .incoming.resolutionResult.allComponents
+            .mapNotNull { it.moduleVersion?.module?.toString() }
+
+        modules shouldContain "org.example:library"
+        modules shouldContain "${runtime.group}:${runtime.name}"
+        modules shouldNotContain ValidationSdk.formerRuntimeModule
     }
 
     @Nested inner class
@@ -201,4 +226,28 @@ internal class ValidationGradlePluginSpec {
          */
         const val RENDERER_CONSUMER_ID = "io.spine.tools.validation.java.JavaValidationRenderer"
     }
+}
+
+/**
+ * Writes the POM of the given artifact to this directory, which serves as a Maven repository.
+ *
+ * @param coordinates The `group:name:version` coordinates of the artifact.
+ * @param dependency The coordinates of the only dependency of the artifact, if any.
+ */
+private fun File.publish(coordinates: String, dependency: String? = null) {
+    val (group, name, version) = coordinates.split(":")
+    val directory = resolve("${group.replace('.', '/')}/$name/$version")
+    directory.mkdirs()
+    val dependencies = dependency?.let {
+        "<dependencies><dependency>${it.toPomElements()}</dependency></dependencies>"
+    }.orEmpty()
+    directory.resolve("$name-$version.pom").writeText(
+        "<project><modelVersion>4.0.0</modelVersion>" +
+                "${coordinates.toPomElements()}$dependencies</project>"
+    )
+}
+
+private fun String.toPomElements(): String {
+    val (group, name, version) = split(":")
+    return "<groupId>$group</groupId><artifactId>$name</artifactId><version>$version</version>"
 }

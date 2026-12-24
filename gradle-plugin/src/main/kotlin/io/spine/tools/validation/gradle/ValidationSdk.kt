@@ -40,6 +40,13 @@ internal object ValidationSdk {
     )
 
     /**
+     * The former Maven module of the [runtime] library, in the `group:name` form.
+     *
+     * The libraries published before the runtime was renamed depend on this module.
+     */
+    const val formerRuntimeModule: String = "io.spine:spine-$infix-jvm-runtime"
+
+    /**
      * The Maven artifact containing the `io.spine.tools:validation-java-bundle` module.
      */
     val javaCodegenBundle: MavenArtifact = Meta.dependency(

@@ -87,6 +87,28 @@ private fun Project.configureValidation() {
     //     rules for the already existing generated Protobuf code.
     //
     addDependency("implementation", ValidationSdk.runtime)
+    replaceFormerRuntime()
+}
+
+/**
+ * Tells Gradle that the current module of the Validation runtime replaces the former one.
+ *
+ * The former module may come transitively from a library published before the runtime was
+ * renamed. For Gradle, the two modules are unrelated. Without this declaration, both would
+ * get on the classpath with the same classes.
+ *
+ * The declaration has an effect only if both modules are in the dependency graph.
+ */
+private fun Project.replaceFormerRuntime() {
+    val runtime = ValidationSdk.runtime
+    dependencies.modules { modules ->
+        modules.module(ValidationSdk.formerRuntimeModule) { former ->
+            former.replacedBy(
+                "${runtime.group}:${runtime.name}",
+                "The Validation runtime was renamed."
+            )
+        }
+    }
 }
 
 /**
