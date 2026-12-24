@@ -19,7 +19,7 @@ import io.spine.tools.compiler.jvm.JavaValueConverter
 /**
  * An [OptionGenerator] that converts Protobuf values to their Java representations.
  *
- * When [validation #199](https://github.com/SpineEventEngine/validation/issues/199)
+ * When [validation #199](https://github.com/SpineEventEngine/validation-compiler/issues/199)
  * is addressed, this class should be deprecated and then removed.
  */
 public abstract class OptionGeneratorWithConverter : OptionGenerator() {

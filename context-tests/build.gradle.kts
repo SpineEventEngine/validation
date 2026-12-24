@@ -16,6 +16,7 @@ import io.spine.dependency.artifact
 import io.spine.dependency.lib.Protobuf
 import io.spine.dependency.local.Compiler
 import io.spine.dependency.local.Logging
+import io.spine.dependency.local.Validation
 import io.spine.dependency.test.JUnit.Jupiter
 import io.spine.gradle.report.license.LicenseReporter
 
@@ -32,10 +33,12 @@ plugins {
 }
 LicenseReporter.generateReportIn(project)
 
+configurations.all { substituteJvmRuntime() }
+
 dependencies {
     val contextProject = project(":context")
     implementation(contextProject)
-    implementation(project(":jvm-runtime"))
+    implementation(Validation.runtime)
 
     testImplementation(Logging.testLib)?.because("We need `tapConsole`.")
     testImplementation(Compiler.testlib)

@@ -28,13 +28,23 @@ internal object ValidationSdk {
     private const val infix = "validation"
 
     /**
-     * The Maven artifact containing the `io.spine:spine-validation-jvm-runtime` module.
+     * The Maven artifact containing the `io.spine:spine-validation-runtime` module.
+     *
+     * The library is developed in its own repository, so its version may differ from
+     * the version of the Validation Gradle plugin.
      *
      * @see javaCodegenBundle
      */
-    val jvmRuntime: MavenArtifact = Meta.dependency(
-        Module("io.spine", "spine-$infix-jvm-runtime")
+    val runtime: MavenArtifact = Meta.dependency(
+        Module("io.spine", "spine-$infix-runtime")
     )
+
+    /**
+     * The former Maven module of the [runtime] library, in the `group:name` form.
+     *
+     * The libraries published before the runtime was renamed depend on this module.
+     */
+    const val formerRuntimeModule: String = "io.spine:spine-$infix-jvm-runtime"
 
     /**
      * The Maven artifact containing the `io.spine.tools:validation-java-bundle` module.

@@ -1,14 +1,15 @@
 ---
 title: Runtime library
-description: What ships in `:jvm-runtime` and how generated code uses it at execution time.
+description: What ships in `spine-validation-runtime` and how generated code uses it at execution time.
 headline: Documentation
 ---
 
 # Runtime library
 
-The `:jvm-runtime` module is the only thing the generated validation code depends on at
-execution time. It is deliberately small: there is no rule engine, no descriptor scanning,
-and no reflection-driven dispatch. The module ships the contracts that generated message
+The `spine-validation-runtime` library is the only thing the generated validation code
+depends on at execution time. It is developed in the [`validation-runtime`][validation-runtime]
+repository. It is deliberately small: there is no rule engine, no descriptor scanning,
+and no reflection-driven dispatch. The library ships the contracts that generated message
 and builder classes implement, the Protobuf types used to describe violations, the
 exception raised when a `build()` call fails, and a single registry through which custom
 validators reach generated code.
@@ -17,7 +18,7 @@ This page is the reverse view of “[Java code generation](java-code-generation.
 page describes what the renderer emits; this one describes the surface that the emitted
 code calls into.
 
-## What ships in `:jvm-runtime`
+## What ships in `spine-validation-runtime`
 
 Five groups of types live in the runtime library:
 
@@ -223,10 +224,10 @@ The exception stores an immutable copy of the reported `ConstraintViolation`s, e
 them through `getConstraintViolations()`, formats diagnostics with `ViolationText`, and
 implements `ErrorWithMessage<ValidationError>`. Framework code can therefore obtain the
 serialisable Protobuf form via `asMessage()` and ship the report across a wire without
-forcing clients to link against `:jvm-runtime`.
+forcing clients to link against `spine-validation-runtime`.
 
 For richer error envelopes — for example, attaching an error code or a typed
-`MessageClass` to the report — `:jvm-runtime` provides
+`MessageClass` to the report — `spine-validation-runtime` provides
 [`ExceptionFactory`][exception-factory]. It is `@Internal` and intended for frameworks
 built on top of Validation (Spine Server uses it to raise `CommandValidationError` and
 `EventValidationError`); application code should keep using `ValidationException`.
@@ -327,11 +328,12 @@ canonical reference for behavior questions; the short version is:
   or `ValidatorRegistry.validate(...)` themselves.
 
 The bundled `TimestampValidator` ([`TimestampValidator.kt`][timestamp-validator]) is a
-small, real example that ships with `:jvm-runtime`: it is `@AutoService`-registered for
-`com.google.protobuf.Timestamp`, returns `FieldViolation`s when seconds or nanos fall
-outside `Timestamps.MIN_VALUE`/`MAX_VALUE`, and otherwise stays out of the way. A consumer
-that marks a `Timestamp` field in a local message with `(validate) = true` gets the check
-for free as soon as `:jvm-runtime` is on the classpath.
+small, real example that ships with `spine-validation-runtime`: it is
+`@AutoService`-registered for `com.google.protobuf.Timestamp`, returns `FieldViolation`s
+when seconds or nanos fall outside `Timestamps.MIN_VALUE`/`MAX_VALUE`, and otherwise stays
+out of the way. A consumer that marks a `Timestamp` field in a local message with
+`(validate) = true` gets the check for free as soon as `spine-validation-runtime` is on
+the classpath.
 
 ### Discovery and registration
 
@@ -362,7 +364,7 @@ service descriptor works equivalently.
 
 ## Constraints on the runtime surface
 
-A few invariants are worth keeping in mind when working on `:jvm-runtime`:
+A few invariants are worth keeping in mind when working on `spine-validation-runtime`:
 
 - **No descriptor scanning.** The runtime never reads `.proto` descriptors to discover
   rules. Everything that can be known at build time lives in generated code; the runtime
@@ -375,8 +377,8 @@ A few invariants are worth keeping in mind when working on `:jvm-runtime`:
   are public Protobuf types identified by their full names. They cross process
   boundaries; neither the names nor the field numbers are free to change.
 - **No dependency on logging.** `Validate` deliberately uses `System.err` for the rare
-  warning path so that `:jvm-runtime` does not pull Spine Logging into a consumer's
-  classpath.
+  warning path so that `spine-validation-runtime` does not pull Spine Logging into
+  a consumer's classpath.
 
 These constraints are why the runtime stays small and why the design centre of gravity is
 in `:context` and `:java`: anything that *can* be decided at build time *should* be.
@@ -392,15 +394,16 @@ in `:context` and `:java`: anything that *can* be decided at build time *should*
   [Using `ValidatorRegistry`](../user/04-validators/validator-registry.md) for the
   consumer-facing view of the same APIs.
 
-[message-validator]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/MessageValidator.kt
-[validator-registry]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/ValidatorRegistry.kt
-[detected-violation]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/DetectedViolation.kt
-[validation-error-proto]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/proto/spine/validation/validation_error.proto
-[violation-text]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/java/io/spine/validation/ViolationText.java
-[validate-class]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/java/io/spine/validation/Validate.java
-[exception-factory]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/java/io/spine/validation/ExceptionFactory.java
-[message-extensions]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/MessageExtensions.kt
+[message-validator]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/MessageValidator.kt
+[validator-registry]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/ValidatorRegistry.kt
+[detected-violation]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/DetectedViolation.kt
+[validation-error-proto]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/proto/spine/validation/validation_error.proto
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime
+[violation-text]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/java/io/spine/validation/ViolationText.java
+[validate-class]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/java/io/spine/validation/Validate.java
+[exception-factory]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/java/io/spine/validation/ExceptionFactory.java
+[message-extensions]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/MessageExtensions.kt
 [template-string-proto]: https://github.com/SpineEventEngine/base-libraries/blob/master/base/src/main/proto/spine/string/template_string.proto
-[template-string-exts]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/TemplateStringExts.kt
-[standard-placeholder]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
-[timestamp-validator]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/TimestampValidator.kt
+[template-string-exts]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/TemplateStringExts.kt
+[standard-placeholder]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/StandardPlaceholder.kt
+[timestamp-validator]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/TimestampValidator.kt

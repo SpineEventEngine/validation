@@ -137,8 +137,8 @@ expects.
 [site-commons]: https://github.com/SpineEventEngine/site-commons
 [theme-updates]: https://github.com/SpineEventEngine/site-commons#theme-updates
 [package-hugo-json]: https://github.com/SpineEventEngine/site-commons/blob/master/package.hugo.json
-[sidenav-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/data/docs/validation/2-0-0-snapshot/sidenav.yml
-[embed-code-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/_settings/embed-code.yml
+[sidenav-yml]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/data/docs/validation/2-0-0-snapshot/sidenav.yml
+[embed-code-yml]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/_settings/embed-code.yml
 [embed-code-go]: https://github.com/SpineEventEngine/embed-code-go
 [embed-code-releases]: https://github.com/SpineEventEngine/embed-code-go/releases
 [hugo-install]: https://gohugo.io/installation/

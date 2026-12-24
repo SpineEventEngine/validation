@@ -12,3 +12,6 @@
 	url = https://github.com/SpineEventEngine/agents.git
 	branch = master
 	update = merge
+[submodule "docs/_runtime"]
+	path = docs/_runtime
+	url = https://github.com/SpineEventEngine/validation-runtime

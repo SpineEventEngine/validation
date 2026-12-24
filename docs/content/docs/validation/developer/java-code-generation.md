@@ -333,22 +333,22 @@ consumer-facing variant of the same SPI is covered by
 
 ## What's next
 
-- [Runtime library](runtime-library.md) — the types in `:jvm-runtime` that the
+- [Runtime library](runtime-library.md) — the types in `spine-validation-runtime` that the
   generated code calls into at execution time.
 - [Extension points](extension-points.md) — the public extension surface built around
   `ValidationOption` and `MessageValidator`.
 - [Adding a new built-in validation option](adding-a-built-in-option.md) — the
   contributor walkthrough that ties this page to the rest of the guide.
 
-[java-validation-renderer]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationRenderer.kt
-[set-once-renderer]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/setonce/SetOnceRenderer.kt
-[option-generator]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGenerator.kt
-[option-generator-with-converter]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGeneratorWithConverter.kt
-[single-option-code]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/SingleOptionCode.kt
-[message-validation-code]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/MessageValidationCode.kt
-[validation-code-injector]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidationCodeInjector.kt
-[validate-scope]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidateScope.kt
-[message-scope]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/MessageScope.kt
-[set-once-constraints]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/setonce/SetOnceJavaConstraints.kt
-[expression-pkg]: https://github.com/SpineEventEngine/validation/tree/master/java/src/main/kotlin/io/spine/tools/validation/java/expression
+[java-validation-renderer]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationRenderer.kt
+[set-once-renderer]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/setonce/SetOnceRenderer.kt
+[option-generator]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGenerator.kt
+[option-generator-with-converter]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGeneratorWithConverter.kt
+[single-option-code]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/SingleOptionCode.kt
+[message-validation-code]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/MessageValidationCode.kt
+[validation-code-injector]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidationCodeInjector.kt
+[validate-scope]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidateScope.kt
+[message-scope]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/MessageScope.kt
+[set-once-constraints]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/setonce/SetOnceJavaConstraints.kt
+[expression-pkg]: https://github.com/SpineEventEngine/validation-compiler/tree/master/java/src/main/kotlin/io/spine/tools/validation/java/expression
 [intellij-psi]: https://plugins.jetbrains.com/docs/intellij/psi.html

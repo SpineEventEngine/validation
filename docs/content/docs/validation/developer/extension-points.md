@@ -34,7 +34,7 @@ This page consolidates the two into a single picture.
 | Inputs       | Reads the model in `:context`, emits Java via `:java`.              | Receives a built `Message`, returns `List<DetectedViolation>`.                                             |
 | Discovery    | `ServiceLoader<ValidationOption>` on the Compiler user classpath.   | `ServiceLoader<MessageValidator>` in the consumer's classpath.                                             |
 | Required by  | Adding a new constraint vocabulary (`(when)`, `(currency)`, …).     | Constraints that cannot be expressed declaratively, or external types.                                     |
-| Lives in     | Defined in `:java`; implementations live in their own modules.      | Defined in `:jvm-runtime`; implementations live in any consumer module.                                    |
+| Lives in     | Defined in `:java`; implementations live in their own modules.      | Defined in `spine-validation-runtime`; implementations live in any consumer module.                                    |
 
 The two are deliberately not interchangeable. A `ValidationOption` is the right choice
 when the same constraint vocabulary applies across many messages and benefits from
@@ -206,7 +206,7 @@ out of the compile-time / runtime split that the rest of the architecture is bui
   `Compilation.check` / `Compilation.error`, not be quietly skipped. Reactions that
   decide an option does not apply must return `NoReaction`, not throw.
 - **No interpreting at runtime.** If an option needs runtime helpers, they must ship in
-  a separate module that the generated code calls into — like `:jvm-runtime` does for
+  a separate module that the generated code calls into — like `spine-validation-runtime` does for
   the built-ins. The runtime must not parse `.proto` descriptors to recover what the
   generator already knew.
 
@@ -260,7 +260,7 @@ the same split before they are added.
 - User's Guide — [Custom validation](../user/05-custom-validation/) and
   [Using validators](../user/04-validators/) for the consumer-facing view of the same SPIs.
 
-[validation-option-spi]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt
-[option-generator]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGenerator.kt
-[validation-code-injector]: https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidationCodeInjector.kt
-[message-validator]: https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/MessageValidator.kt
+[validation-option-spi]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt
+[option-generator]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/OptionGenerator.kt
+[validation-code-injector]: https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/generate/ValidationCodeInjector.kt
+[message-validator]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/MessageValidator.kt

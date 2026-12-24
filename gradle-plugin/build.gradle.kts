@@ -66,7 +66,7 @@ artifactMeta {
         // Add Validation module dependencies that we use for project configuration
         // to which the Validation Gradle Plugin is applied.
         Validation.javaBundle(validationVersion),
-        Validation.runtime(validationVersion),
+        Validation.runtime,
     )
     excludeConfigurations {
         containing(*buildToolConfigurations)
@@ -75,7 +75,7 @@ artifactMeta {
 
 gradlePlugin {
     website.set("https://spine.io/")
-    vcsUrl.set("https://github.com/SpineEventEngine/validation.git")
+    vcsUrl.set("https://github.com/SpineEventEngine/validation-compiler.git")
     plugins {
         val pluginTags = listOf(
             "validation",
@@ -127,6 +127,11 @@ dependencies {
     implementation(project(":java-settings")) {
         excludeJetBrainsAnnotations()
     }
+}
+
+tasks.withType<Test>().configureEach {
+    // Lets the tests check that the plugin adds the runtime of the pinned version.
+    systemProperty("validation.runtime.version", Validation.runtimeVersion)
 }
 
 // Change the `artifactId` to have the `validation-` prefix, and add the HTML docs.

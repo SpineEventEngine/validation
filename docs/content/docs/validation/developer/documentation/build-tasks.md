@@ -103,7 +103,9 @@ Runs `_script/embed-code`. The script first runs
 git submodule update --remote --merge --recursive
 ```
 
-so that `_examples/` and `_time/` track their default remote branches. It
+so that `_examples/`, `_runtime/`, and `_time/` track their default remote
+branches. If this moves a submodule, commit its new pointer together with the
+updated pages, because CI checks the snippets against the committed one. It
 then invokes the macOS binary matching the host architecture —
 `embed-code-macos` on Apple silicon, `embed-code-macos-x86_64` on Intel —
 with `-mode="embed"` and the configuration at
@@ -177,8 +179,8 @@ build.
 - "[Procedures](procedures.md)" — the recipes that combine these tasks into
   end-to-end contributor workflows.
 
-[docs-build]: https://github.com/SpineEventEngine/validation/blob/master/docs/build.gradle.kts
-[update-plugin-version]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/io/spine/gradle/docs/UpdatePluginVersion.kt
-[version-gradle]: https://github.com/SpineEventEngine/validation/blob/master/version.gradle.kts
-[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
-[check-code-embedding]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/check-code-embedding.yml
+[docs-build]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/build.gradle.kts
+[update-plugin-version]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/io/spine/gradle/docs/UpdatePluginVersion.kt
+[version-gradle]: https://github.com/SpineEventEngine/validation-compiler/blob/master/version.gradle.kts
+[core-jvm-compiler-dep]: https://github.com/SpineEventEngine/validation-compiler/blob/master/buildSrc/src/main/kotlin/io/spine/dependency/local/CoreJvmCompiler.kt
+[check-code-embedding]: https://github.com/SpineEventEngine/validation-compiler/blob/master/.github/workflows/check-code-embedding.yml

@@ -11,16 +11,18 @@ content into Markdown files. This keeps the snippets in lock-step with the code
 they document: when a method signature, a Protobuf option, or an example
 project file changes, the documentation either updates automatically (when
 `:docs:embedCode` runs) or fails CI (when `:docs:checkSamples` runs against
-a stale page). There are four source pools the documentation pulls from:
+a stale page). There are five source pools the documentation pulls from:
 
 1. The Validation library code itself — the repository root and the
-   production modules under it, exposed through the `root`, `runtime`,
-   `java`, and `context` source roots.
-2. The Validation examples — the `docs/_examples/` Git submodule, exposed
+   production modules under it, exposed through the `root`, `java`, and
+   `context` source roots.
+2. The Validation runtime library — the `docs/_runtime/` Git submodule,
+   exposed through the `runtime` source root.
+3. The Validation examples — the `docs/_examples/` Git submodule, exposed
    through the `examples` source root.
-3. The Spine Time library — the `docs/_time/` Git submodule, exposed
+4. The Spine Time library — the `docs/_time/` Git submodule, exposed
    through the `time` source root.
-4. The documentation tree — the `docs/` directory, exposed through the
+5. The documentation tree — the `docs/` directory, exposed through the
    `docs` source root.
 
 ## Example sources
@@ -72,7 +74,7 @@ code-path:
   - name: "examples"
     path: "../_examples"
   - name: "runtime"
-    path: "../../jvm-runtime"
+    path: "../_runtime"
   - name: "java"
     path: "../../java"
   - name: "context"
@@ -94,7 +96,7 @@ binary). A page references a source root by its name, prefixed with `$`.
 |------------|---------------------|--------------------------------------------------------------------------|
 | `root`     | `../..`             | The Validation repository root — top-level files (`version.gradle.kts`, `build.gradle.kts`, …) and any module not separately mapped. |
 | `examples` | `../_examples`      | The Hello Validation example projects (the submodule above).             |
-| `runtime`  | `../../jvm-runtime` | The `:jvm-runtime` module — runtime library sources used in "[Runtime library](../runtime-library.md)". |
+| `runtime`  | `../_runtime`       | The Validation Runtime submodule, `docs/_runtime/`, pointing at [`SpineEventEngine/validation-runtime`][validation-runtime] — runtime library sources used in "[Runtime library](../runtime-library.md)". |
 | `java`     | `../../java`        | The `:java` module — Java code-generation sources used in "[Java code generation](../java-code-generation.md)". |
 | `context`  | `../../context`     | The `:context` module — the custom-validation context sources.           |
 | `time`     | `../_time`          | The Spine Time submodule used as the implementation example for custom validation. |
@@ -193,8 +195,9 @@ binaries are kept up to date.
 
 [hello-validation]: https://github.com/spine-examples/hello-validation
 [spine-time]: https://github.com/SpineEventEngine/time
-[embed-code-yml]: https://github.com/SpineEventEngine/validation/blob/master/docs/_settings/embed-code.yml
+[embed-code-yml]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/_settings/embed-code.yml
 [embed-code-go-embedding]: https://github.com/SpineEventEngine/embed-code-go/blob/master/showcase/embedding/README.md
-[runtime-library]: https://github.com/SpineEventEngine/validation/blob/master/docs/content/docs/validation/developer/runtime-library.md
-[build-and-release]: https://github.com/SpineEventEngine/validation/blob/master/docs/content/docs/validation/developer/build-and-release.md
-[check-code-embedding]: https://github.com/SpineEventEngine/validation/blob/master/.github/workflows/check-code-embedding.yml
+[runtime-library]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/content/docs/validation/developer/runtime-library.md
+[build-and-release]: https://github.com/SpineEventEngine/validation-compiler/blob/master/docs/content/docs/validation/developer/build-and-release.md
+[check-code-embedding]: https://github.com/SpineEventEngine/validation-compiler/blob/master/.github/workflows/check-code-embedding.yml
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime

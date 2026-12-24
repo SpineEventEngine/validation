@@ -16,13 +16,14 @@
 
 import io.spine.dependency.lib.Jackson
 import io.spine.dependency.lib.Protobuf
+import io.spine.dependency.local.Annotations
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.Compiler
 import io.spine.dependency.local.CoreJvmCompiler
 import io.spine.dependency.local.ToolBase
-import io.spine.dependency.local.Validation.javaBundleModule
-import io.spine.dependency.local.Validation.runtimeModule
+import io.spine.dependency.local.Validation
 import io.spine.dependency.local.Validation.gradlePluginModule
+import io.spine.dependency.local.Validation.javaBundleModule
 import io.spine.dependency.local.Logging
 import io.spine.gradle.report.license.LicenseReporter
 
@@ -49,6 +50,7 @@ allprojects {
 
     configurations {
         all {
+            substituteJvmRuntime()
             resolutionStrategy {
                 Jackson.forceArtifacts(project, this@all, this@resolutionStrategy)
                 Jackson.DataFormat.forceArtifacts(project, this@all, this@resolutionStrategy)
@@ -68,7 +70,7 @@ allprojects {
                     // Base, which Gradle ranks above a milestone or a release candidate
                     // of the same release.
                     Base.lib,
-                    Base.annotations,
+                    Annotations.lib,
                 )
             }
         }
@@ -92,7 +94,7 @@ subprojects {
 
     dependencies {
         implementation(Base.lib)
-        implementation(project(":jvm-runtime"))
+        implementation(Validation.runtime)
     }
 
     configureTaskDependencies()
@@ -103,6 +105,7 @@ fun Project.applyPlugins() {
     apply(plugin = "com.google.protobuf")
     if (project.name in applyCoreJvmCompiler) {
         apply(plugin = CoreJvmCompiler.pluginId)
+        removeJvmRuntimeDependency()
     } else {
         apply(plugin = Compiler.pluginId)
     }
@@ -119,14 +122,12 @@ fun Project.applyPlugins() {
                 // the version used in `mc-java`.
                 substitute(module(javaBundleModule)).using(project(":java"))
 
-                // Use the current version of Java runtime in the generated code of tests.
-                substitute(module(runtimeModule)).using(project(":jvm-runtime"))
-
                 // Use the Validation Gradle plugin from this project instead of
                 // the version used in CoreJvm Compiler.
                 substitute(module(gradlePluginModule)).using(project(":gradle-plugin"))
             }
             forcedCompiler.forEach { force(it) }
+            force(Validation.runtime)
         }
     }
 }

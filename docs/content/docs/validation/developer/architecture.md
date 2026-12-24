@@ -47,7 +47,7 @@ The compiler plugin is structured as two layers:
   `(set_once)`, whose semantics modify builder behavior rather than add a check.
 
 The base plugin class lives in
-[`ValidationPlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt)
+[`ValidationPlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/context/src/main/kotlin/io/spine/tools/validation/ValidationPlugin.kt)
 and registers the built-in views and reactions:
 
 <embed-code
@@ -99,7 +99,7 @@ public abstract class ValidationPlugin(
 ```
 
 The Java implementation in
-[`JavaValidationPlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationPlugin.kt)
+[`JavaValidationPlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/JavaValidationPlugin.kt)
 adds the Java renderers and folds in any custom options discovered through the SPI:
 
 <embed-code
@@ -120,22 +120,23 @@ public open class JavaValidationPlugin : ValidationPlugin(
 
 `customOptions` is loaded via `ServiceLoader<ValidationOption>`, which is what makes the
 plugin extensible without recompiling the Validation library. See
-[`ValidationOption.kt`](https://github.com/SpineEventEngine/validation/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt)
+[`ValidationOption.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/java/src/main/kotlin/io/spine/tools/validation/java/ValidationOption.kt)
 for the SPI itself, and the “[Custom validation](../user/05-custom-validation/)” section of
 the User's Guide for the consumer-facing walkthrough.
 
 ## The runtime library
 
-Generated validation code depends only on `:jvm-runtime`. The most important entry points
-are:
+Generated validation code depends only on `spine-validation-runtime`, which is developed in
+the [`validation-runtime`][validation-runtime]
+repository. The most important entry points are:
 
-- [`MessageValidator`](https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/MessageValidator.kt)
+- [`MessageValidator`][message-validator]
   — SPI for attaching custom validators to message types, including types declared in
   third-party `.proto` files. See the User's Guide “[Using validators](../user/04-validators/)”
   section.
-- [`ValidatorRegistry`](https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/kotlin/io/spine/validation/ValidatorRegistry.kt)
+- [`ValidatorRegistry`][validator-registry]
   — discovers and applies `MessageValidator` implementations.
-- [`validation_error.proto`](https://github.com/SpineEventEngine/validation/blob/master/jvm-runtime/src/main/proto/spine/validation/validation_error.proto)
+- [`validation_error.proto`][validation-error-proto]
   — defines `ValidationError` and `ConstraintViolation`, the structured shape of violation
   reports.
 - [`template_string.proto`](https://github.com/SpineEventEngine/base-libraries/blob/master/base/src/main/proto/spine/string/template_string.proto)
@@ -154,10 +155,11 @@ Two small modules exist purely to make the plugin usable from a consumer project
   bundling avoids dependency resolution surprises in the compiler classloader.
 - **`:gradle-plugin`** — the `io.spine.validation` Gradle plugin. When applied to a
   consumer project it registers `:java-bundle` on the Spine Compiler's user classpath,
-  inserts `JavaValidationPlugin` into the compiler's plugin list, and adds `:jvm-runtime`
-  to the consumer's `implementation` configuration so generated code compiles and runs.
+  inserts `JavaValidationPlugin` into the compiler's plugin list, and adds
+  `spine-validation-runtime` to the consumer's `implementation` configuration so generated
+  code compiles and runs.
   See
-  [`ValidationGradlePlugin.kt`](https://github.com/SpineEventEngine/validation/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt).
+  [`ValidationGradlePlugin.kt`](https://github.com/SpineEventEngine/validation-compiler/blob/master/gradle-plugin/src/main/kotlin/io/spine/tools/validation/gradle/ValidationGradlePlugin.kt).
 
 ## The end-to-end picture
 
@@ -177,7 +179,7 @@ flowchart TD
         gen["Generated Java<br/>message + builder classes"]
     end
     subgraph rt["<b>Runtime</b>"]
-        runtime["<b><code>:jvm-runtime</code></b><br/><code>MessageValidator</code>,<br/><code>ValidationException</code>,<br/><code>ConstraintViolation</code>"]
+        runtime["<b><code>spine-validation-runtime</code></b><br/><code>MessageValidator</code>,<br/><code>ValidationException</code>,<br/><code>ConstraintViolation</code>"]
         app["Application code<br/><code>builder.build()</code>"]
     end
 
@@ -202,8 +204,13 @@ At a glance:
   the classes that `protoc` generated.
 - At runtime, the application calls into generated code, typically through
   `Builder.build()` or a generated `validate()` method.
-  The generated code uses types from `:jvm-runtime` to report violations.
+  The generated code uses types from `spine-validation-runtime` to report violations.
 
 ## What's next
 
 - [Key modules](key-modules.md) — the full module inventory, including the test modules.
+
+[message-validator]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/MessageValidator.kt
+[validator-registry]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/kotlin/io/spine/validation/ValidatorRegistry.kt
+[validation-error-proto]: https://github.com/SpineEventEngine/validation-runtime/blob/master/src/main/proto/spine/validation/validation_error.proto
+[validation-runtime]: https://github.com/SpineEventEngine/validation-runtime

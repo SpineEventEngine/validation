@@ -26,9 +26,17 @@ import org.junit.jupiter.api.Test
 internal class ValidationSdkSpec {
 
     @Test
-    fun `expose the JVM runtime artifact`() {
-        ValidationSdk.jvmRuntime.group shouldBe "io.spine"
-        ValidationSdk.jvmRuntime.name shouldBe "spine-validation-jvm-runtime"
+    fun `expose the runtime artifact`() {
+        ValidationSdk.runtime.group shouldBe "io.spine"
+        ValidationSdk.runtime.name shouldBe "spine-validation-runtime"
+    }
+
+    @Test
+    fun `expose the runtime artifact of the pinned version`() {
+        val expected = requireNotNull(System.getProperty("validation.runtime.version")) {
+            "The build script must pass the version of the runtime to this test."
+        }
+        ValidationSdk.runtime.version shouldBe expected
     }
 
     @Test

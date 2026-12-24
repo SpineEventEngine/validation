@@ -34,6 +34,8 @@ plugins {
 }
 LicenseReporter.generateReportIn(project)
 
+configurations.all { substituteJvmRuntime() }
+
 dependencies {
 
     implementation(project(":java")) {

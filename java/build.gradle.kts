@@ -15,6 +15,7 @@
 import io.spine.dependency.lib.AutoService
 import io.spine.dependency.lib.AutoServiceKsp
 import io.spine.dependency.local.Compiler
+import io.spine.dependency.local.Validation
 
 buildscript {
     standardSpineSdkRepositories()
@@ -39,12 +40,13 @@ plugins {
 }
 
 apply(plugin = "io.spine.core-jvm")
+removeJvmRuntimeDependency()
 
 dependencies {
     api(Compiler.jvm)
     api(project(":context"))
     api(project(":java-settings"))
-    api(project(":jvm-runtime"))
+    api(Validation.runtime)
     ksp(AutoServiceKsp.processor)
     compileOnly(AutoService.annotations)
 }

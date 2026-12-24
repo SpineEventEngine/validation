@@ -35,7 +35,7 @@ message construction time. Two stages cooperate:
    emits Java code that enforces them. This work happens once, during the consumer
    project's build.
 
-2. **At runtime** — generated code calls into a small library (`:jvm-runtime`) that
+2. **At runtime** — generated code calls into a small library (`spine-validation-runtime`) that
    provides the validator entry points, the violation Protobuf types, and the exception
    raised on failure. No reflection, no interpretation.
 
@@ -73,7 +73,7 @@ need.
 4. [Java code generation](java-code-generation.md) — how the Spine Compiler plugin in
    `:java` turns the model into Java validators.
 5. [Runtime library](runtime-library.md) — `MessageValidator`, `ValidationException`,
-   the violation Protobuf types, and runtime hooks in `:jvm-runtime`.
+   the violation Protobuf types, and runtime hooks in `spine-validation-runtime`.
 6. [Extension points](extension-points.md) — `MessageValidator`, the validator
    registry, and the `ValidationOption` SPI end-to-end.
 7. [Adding a new built-in validation option](adding-a-built-in-option.md) — the

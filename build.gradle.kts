@@ -44,7 +44,7 @@ buildscript {
                 // same release. Without the force, it would replace the Base that the
                 // other plugins on this classpath need.
                 io.spine.dependency.local.Base.lib,
-                io.spine.dependency.local.Base.annotations,
+                io.spine.dependency.local.Annotations.lib,
             )
         }
     }
@@ -80,7 +80,6 @@ spinePublishing {
         "java",
         "java-settings",
         "java-bundle",
-        "jvm-runtime",
     )
     modulesWithCustomPublishing = setOf(
         "java-bundle",
@@ -88,7 +87,7 @@ spinePublishing {
     )
     destinations = with(PublishingRepos) {
         setOf(
-            gitHub("validation"),
+            gitHub("validation-compiler"),
             cloudArtifactRegistry
         )
     }

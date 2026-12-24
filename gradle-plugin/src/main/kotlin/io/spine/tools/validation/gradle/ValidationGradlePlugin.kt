@@ -86,7 +86,42 @@ private fun Project.configureValidation() {
     //     the generated code. This includes current and new implementation for validation
     //     rules for the already existing generated Protobuf code.
     //
-    addDependency("implementation", ValidationSdk.jvmRuntime)
+    addDependency("implementation", ValidationSdk.runtime)
+    replaceFormerRuntime()
+}
+
+/**
+ * Tells Gradle that the current module of the Validation runtime replaces the former one.
+ *
+ * Adding the dependency on the [current module][ValidationSdk.runtime] is not enough.
+ * A library published before the runtime was renamed still brings
+ * the [former module][ValidationSdk.formerRuntimeModule] transitively.
+ * Gradle identifies a module by its group and name, so it sees two unrelated modules rather
+ * than two versions of the same one. There is no version conflict to resolve, and Gradle
+ * keeps both.
+ *
+ * The two modules contain the same classes. The JVM loads the class that comes first on
+ * the classpath, so the project could silently run the code of the former runtime.
+ * When the versions differ, this may lead to errors such as [NoSuchMethodError].
+ *
+ * The declaration makes Gradle keep only the current module. It has an effect only if both
+ * modules are in the dependency graph. It applies only to this project, and does not get
+ * into the published POM. So, the projects that do not apply the plugin have to declare
+ * the replacement themselves.
+ *
+ * This function can be removed when the libraries depending on the former module are
+ * no longer supported.
+ */
+private fun Project.replaceFormerRuntime() {
+    val runtime = ValidationSdk.runtime
+    dependencies.modules { modules ->
+        modules.module(ValidationSdk.formerRuntimeModule) { former ->
+            former.replacedBy(
+                "${runtime.group}:${runtime.name}",
+                "The Validation runtime was renamed."
+            )
+        }
+    }
 }
 
 /**
