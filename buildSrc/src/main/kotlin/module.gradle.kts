@@ -26,6 +26,7 @@ import io.spine.dependency.lib.JacksonV2
 import io.spine.dependency.lib.Kotlin
 import io.spine.dependency.lib.KotlinPoet
 import io.spine.dependency.lib.Protobuf
+import io.spine.dependency.local.Annotations
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.CoreJvm
 import io.spine.dependency.local.Logging
@@ -162,7 +163,7 @@ fun Module.forceConfigurations() {
                     Kotlin.bom,
                     Kotlin.scriptRuntime,
                     KotlinPoet.lib,
-                    Base.annotations,
+                    Annotations.lib,
                     Base.lib,
                     Base.format,
                     Base.environment,

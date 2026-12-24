@@ -16,6 +16,7 @@
 
 import io.spine.dependency.lib.Jackson
 import io.spine.dependency.lib.Protobuf
+import io.spine.dependency.local.Annotations
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.Compiler
 import io.spine.dependency.local.CoreJvmCompiler
@@ -69,7 +70,7 @@ allprojects {
                     // Base, which Gradle ranks above a milestone or a release candidate
                     // of the same release.
                     Base.lib,
-                    Base.annotations,
+                    Annotations.lib,
                 )
             }
         }

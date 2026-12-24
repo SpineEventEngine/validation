@@ -44,7 +44,7 @@ buildscript {
                 // same release. Without the force, it would replace the Base that the
                 // other plugins on this classpath need.
                 io.spine.dependency.local.Base.lib,
-                io.spine.dependency.local.Base.annotations,
+                io.spine.dependency.local.Annotations.lib,
             )
         }
     }
