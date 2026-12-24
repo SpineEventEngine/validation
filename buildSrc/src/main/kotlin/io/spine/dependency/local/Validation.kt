@@ -33,7 +33,7 @@ object Validation {
     /**
      * The version of the Validation [runtime] library.
      */
-    const val runtimeVersion = "2.0.0-M2-SNAPSHOT.001"
+    const val runtimeVersion = "2.0.0-M2-SNAPSHOT.002"
 
     /**
      * The version of the Validation compiler artifacts.
@@ -60,7 +60,7 @@ object Validation {
     /**
      * The Maven module of the Validation runtime library.
      *
-     * Before version `2.0.0-M2-SNAPSHOT.001`, the library was published
+     * Before version `2.0.0-M2-SNAPSHOT.002`, the library was published
      * as [jvmRuntimeModule].
      */
     const val runtimeModule = "${Spine.group}:spine-$prefix-runtime"
@@ -80,7 +80,7 @@ object Validation {
      * Obtains the coordinates of the Validation runtime library of the given version.
      *
      * The version is the one of the runtime library, not of the Validation compiler.
-     * It must be `2.0.0-M2-SNAPSHOT.001` or newer because [runtimeModule] has no
+     * It must be `2.0.0-M2-SNAPSHOT.002` or newer because [runtimeModule] has no
      * earlier versions.
      */
     fun runtime(version: String) = "$runtimeModule:$version"
